@@ -1,0 +1,1 @@
+{"name": "Familieappen", "short_name": "Familien", "start_url": "index.html", "display": "standalone", "background_color": "#F7F3EC", "theme_color": "#F7F3EC", "icons": [{"src": "ikon.png", "sizes": "512x512", "type": "image/png"}]}

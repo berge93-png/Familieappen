@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Familieappen">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
+<title>Familieappen</title>
+<style>
+html,body{margin:0;background:#F7F3EC}
+#las{max-width:400px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:90px 26px;font-family:-apple-system,system-ui,sans-serif;color:#3B2F27;display:none;flex-direction:column;gap:14px}
+#las h1{font-family:Georgia,serif;font-weight:400;font-size:40px;margin:0}
+#las p{margin:0;color:#5E5044;font-size:15px;line-height:1.5}
+#las input{font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid #DCCFBD;background:#fff;color:#3B2F27}
+#las button{min-height:50px;border-radius:14px;border:0;background:#3B2F27;color:#F7F3EC;font:inherit;font-size:16px;cursor:pointer}
+#feil{color:#B5643F;font-size:14px;min-height:20px}
+</style>
+</head>
+<body>
+<form id="las" autocomplete="on">
+<h1>Familieappen</h1>
+<p>Skriv inn familiepassordet. Telefonen husker det etterpå.</p>
+<input id="pw" type="password" autocomplete="current-password" aria-label="Familiepassord" placeholder="Passord">
+<button type="submit">Åpne</button>
+<span id="feil" role="alert"></span>
+</form>
+<template id="mal"></template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script>
+(function () {
+  const SIDE = 'luna';
+  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  let pakke = null;
+  async function hent() { if (!pakke) { const r = await fetch('innhold.json', { cache: 'no-cache' }); pakke = await r.json(); } return pakke; }
+  async function dekrypter(pw) {
+    const p = await hent();
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: p.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const ut = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
+    return JSON.parse(new TextDecoder().decode(ut));
+  }
+  function vis(sider) {
+    const s = sider[SIDE] || sider.index;
+    document.title = s.title;
+    document.getElementById('las').style.display = 'none';
+    const h = document.createElement('div'); h.innerHTML = s.helm;
+    Array.from(h.childNodes).forEach((n) => { if (n.nodeType === 1) document.head.appendChild(n.tagName === 'SCRIPT' ? n : n); });
+    document.getElementById('mal').innerHTML = s.body;
+    const Komp = new Function('DCLogic', s.kode + '\nreturn Component;')(window.DCLogic);
+    startSide(Komp);
+  }
+  function visLas(msg) { const f = document.getElementById('las'); f.style.display = 'flex'; document.getElementById('feil').textContent = msg || ''; }
+  async function prov(pw, lagre) {
+    try { const sider = await dekrypter(pw); if (lagre) try { localStorage.setItem('familiepw', pw); } catch (e) {} vis(sider); return true; }
+    catch (e) { return false; }
+  }
+  document.getElementById('las').addEventListener('submit', async (e) => {
+    e.preventDefault(); const pw = document.getElementById('pw').value.trim();
+    document.getElementById('feil').textContent = 'Åpner…';
+    if (!(await prov(pw, true))) visLas('Feil passord. Prøv igjen.');
+  });
+  let lagret = null; try { lagret = localStorage.getItem('familiepw'); } catch (e) {}
+  (async () => { if (!(lagret && await prov(lagret, false))) visLas(); })();
+})();
+</script>
+</body>
+</html>
