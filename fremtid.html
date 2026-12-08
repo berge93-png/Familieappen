@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Familieappen">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
+<title>Fremtidsmål</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EC}
+a{color:#8A7346}a:hover{color:#3B2F27}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ring{from{stroke-dashoffset:1}}
+.r{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .35s ease-out both}
+.ring{animation:ring 1.4s cubic-bezier(.4,0,.2,1) .2s both}
+button:focus-visible{outline:2px solid #3B2F27;outline-offset:2px}
+.tall{font-variant-numeric:tabular-nums}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(153,102,91,.35)}50%{box-shadow:0 0 0 7px rgba(153,102,91,0)}}
+.puls{animation:pulse 2.4s ease-in-out infinite}
+</style>
+
+</head>
+<body>
+<template id="mal">
+<div style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:52px 22px 150px;background:#F7F3EC;color:#3B2F27;font-family:Inter, system-ui, sans-serif;display:flex;flex-direction:column;gap:26px;overflow:hidden;position:relative">
+<header class="r" style="display:flex;flex-direction:column;gap:14px"><a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px;align-self:flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
+<h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:48px;line-height:1">Alt vi har foran oss.</h1>
+<span style="font-size:13px;color:#6E5F52">Trykk på et kort for tankene vi samler.</span>
+</header>
+<section class="r" style="animation-delay:.06s;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px;align-items:start"><div style="grid-column:span 2;background:#EDE0D8;color:#3B2F27;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<button type="button" onClick="{{v_bryllup}}" aria-expanded="{{a_bryllup}}" style="background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column">
+<span style="height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0))"><svg aria-hidden="true" width="120" height="80" viewBox="0 0 120 80" fill="none" stroke="#3B2F27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><circle cx="48" cy="44" r="22"/><circle cx="72" cy="44" r="22"/><path d="M66 14l6-8 6 8"/></svg></span>
+<span style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:28px;line-height:1.08">Bryllupet vårt</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">En dag som bare er vår.</span></span>
+</button>
+<sc-if value="{{o_bryllup}}" hint-placeholder-val="{{false}}"><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px"><ul style="list-style:none;margin:0;padding:0"><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hvor ser vi for oss dagen?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Stort selskap eller bare de nærmeste?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hvilken årstid, og hvilken stemning?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Musikk, ord og bilder vi vil ha med</li></ul></div></sc-if>
+</div><div style="grid-column:span 1;background:#E3E5D9;color:#3B2F27;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<button type="button" onClick="{{v_hjem}}" aria-expanded="{{a_hjem}}" style="background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column">
+<span style="height:96px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0))"><svg aria-hidden="true" width="100" height="80" viewBox="0 0 100 80" fill="none" stroke="#3B2F27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><path d="M14 70h72M22 70V38l28-22 28 22v32"/><path d="M42 70V50h16v20M30 44h8M62 44h8"/><path d="M84 70c0-14 6-20 10-22"/></svg></span>
+<span style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1.08">Vårt neste hjem</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">Plass til livet vi ønsker.</span></span>
+</button>
+<sc-if value="{{o_hjem}}" hint-placeholder-val="{{false}}"><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px"><ul style="list-style:none;margin:0;padding:0"><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hvilke områder drømmer vi om?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Arkitektur og lys</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hagen, og hva barna skal ha rundt seg</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Rommene vi savner i dag</li></ul></div></sc-if>
+</div><div style="grid-column:span 1;background:#EEE1C8;color:#3B2F27;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<button type="button" onClick="{{v_eventyr}}" aria-expanded="{{a_eventyr}}" style="background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column">
+<span style="height:96px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0))"><svg aria-hidden="true" width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#3B2F27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><circle cx="80" cy="30" r="12"/><path d="M6 70h98M30 70V44M30 44c-14 0-20-6-20-6h40s-6 6-20 6zM60 70c4-6 10-8 14-6"/></svg></span>
+<span style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1.08">Vårt neste eventyr</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">Safari i Afrika, alle sammen.</span></span>
+</button>
+<sc-if value="{{o_eventyr}}" hint-placeholder-val="{{false}}"><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px"><ul style="list-style:none;margin:0;padding:0"><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Når er barna store nok?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hvilket land, og hvilken årstid?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Hva skal vi spare til?</li></ul><a href="opplevelser.html" style="align-self:flex-start;font-size:13px;color:#3B2F27;min-height:36px;display:flex;align-items:center">Se opplevelsene våre ›</a></div></sc-if>
+</div><div style="grid-column:span 2;background:#F1E1D6;color:#3B2F27;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<button type="button" onClick="{{v_barndom}}" aria-expanded="{{a_barndom}}" style="background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column">
+<span style="height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.45),rgba(255,255,255,0))"><svg aria-hidden="true" width="100" height="80" viewBox="0 0 100 80" fill="none" stroke="#3B2F27" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity=".55"><circle cx="36" cy="26" r="7"/><circle cx="64" cy="32" r="6"/><path d="M36 33v20M36 40l-8 8M36 40l8 6M36 53l-6 14M36 53l6 14M64 38v16M64 44l-6 6M64 44l8-4M64 54l-5 12M64 54l5 12M44 46l12-2"/></svg></span>
+<span style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:28px;line-height:1.08">Barndommen vi vil skape</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">For Fabian og Ellie.</span></span>
+</button>
+<sc-if value="{{o_barndom}}" hint-placeholder-val="{{false}}"><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px"><ul style="list-style:none;margin:0;padding:0"><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Tradisjonene de skal huske</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Reiser og opplevelser</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(59,47,39,.12)">Verdiene vi vil gi videre</li></ul><a href="arshjulet.html" style="align-self:flex-start;font-size:13px;color:#3B2F27;min-height:36px;display:flex;align-items:center">Se årshjulet ›</a></div></sc-if>
+</div><div style="grid-column:span 2;background:#3B2F27;color:#F7F3EC;border-radius:22px;overflow:hidden;display:flex;flex-direction:column">
+<button type="button" onClick="{{v_livet}}" aria-expanded="{{a_livet}}" style="background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:0;display:flex;flex-direction:column">
+<span style="height:120px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0))"><svg aria-hidden="true" width="110" height="80" viewBox="0 0 110 80" fill="none" stroke="#F7F3EC" stroke-width="1.3" stroke-linecap="round" opacity=".5"><path d="M6 66c20-2 30-20 50-24s34-22 48-34"/><circle cx="104" cy="8" r="3"/></svg></span>
+<span style="padding:12px 16px 16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:28px;line-height:1.08">Livet vi bygger</span><span style="font-size:13px;color:#D9CCBB;line-height:1.4">Frihet, tid og trygghet.</span></span>
+</button>
+<sc-if value="{{o_livet}}" hint-placeholder-val="{{false}}"><div style="padding:0 16px 14px;display:flex;flex-direction:column;gap:6px"><ul style="list-style:none;margin:0;padding:0"><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(247,243,236,.18)">Hva betyr et godt liv for oss?</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(247,243,236,.18)">Økonomisk frihet, og når</li><li style="font-size:14px;line-height:1.45;padding:6px 0;border-top:1px solid rgba(247,243,236,.18)">Mer tid sammen, mindre jag</li></ul></div></sc-if>
+</div></section>
+<nav aria-label="Hovedmeny" style="position:absolute;left:12px;right:12px;bottom:24px;background:#EFE8DD;border-radius:28px;padding:10px 8px 12px;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:end;box-shadow:0 8px 24px rgba(59,47,39,.10)">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#6E5F52;text-decoration:none;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span style="font-size:12px">Hjem</span></a>
+<a href="uka.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:12px">Kalender</span></a>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:0"><span style="width:56px;height:56px;margin-top:-30px;border-radius:50%;background:#3B2F27;color:#F7F3EC;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,47,39,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size:12px">Legg til</span></button>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="font-size:12px">Ideer</span></button>
+</nav>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const st = this.state || {};
+const ut = {};
+ut.o_bryllup = !!st.bryllup; ut.a_bryllup = st.bryllup ? 'true' : 'false'; ut.v_bryllup = () => this.setState((s) => ({ bryllup: !(s && s.bryllup) }));
+ut.o_hjem = !!st.hjem; ut.a_hjem = st.hjem ? 'true' : 'false'; ut.v_hjem = () => this.setState((s) => ({ hjem: !(s && s.hjem) }));
+ut.o_eventyr = !!st.eventyr; ut.a_eventyr = st.eventyr ? 'true' : 'false'; ut.v_eventyr = () => this.setState((s) => ({ eventyr: !(s && s.eventyr) }));
+ut.o_barndom = !!st.barndom; ut.a_barndom = st.barndom ? 'true' : 'false'; ut.v_barndom = () => this.setState((s) => ({ barndom: !(s && s.barndom) }));
+ut.o_livet = !!st.livet; ut.a_livet = st.livet ? 'true' : 'false'; ut.v_livet = () => this.setState((s) => ({ livet: !(s && s.livet) }));
+return ut;
+}
+}
+
+startSide(Component);
+</script>
+</body>
+</html>

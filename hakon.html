@@ -10,64 +10,147 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="ikon.png">
 <link rel="manifest" href="manifest.json">
-<title>Familieappen</title>
+<title>Håkon</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:#F7F3EC}
-#las{max-width:400px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:90px 26px;font-family:-apple-system,system-ui,sans-serif;color:#3B2F27;display:none;flex-direction:column;gap:14px}
-#las h1{font-family:Georgia,serif;font-weight:400;font-size:40px;margin:0}
-#las p{margin:0;color:#5E5044;font-size:15px;line-height:1.5}
-#las input{font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid #DCCFBD;background:#fff;color:#3B2F27}
-#las button{min-height:50px;border-radius:14px;border:0;background:#3B2F27;color:#F7F3EC;font:inherit;font-size:16px;cursor:pointer}
-#feil{color:#B5643F;font-size:14px;min-height:20px}
+body{margin:0;background:#F7F3EC}
+a{color:#5E6E5E}a:hover{color:#3B2F27}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ring{from{stroke-dashoffset:1}}
+.r{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .35s ease-out both}
+.ring{animation:ring 1.4s cubic-bezier(.4,0,.2,1) .2s both}
+button:focus-visible{outline:2px solid #3B2F27;outline-offset:2px}
+.tall{font-variant-numeric:tabular-nums}
 </style>
+
 </head>
 <body>
-<form id="las" autocomplete="on">
-<h1>Familieappen</h1>
-<p>Skriv inn familiepassordet. Telefonen husker det etterpå.</p>
-<input id="pw" type="password" autocomplete="current-password" aria-label="Familiepassord" placeholder="Passord">
-<button type="submit">Åpne</button>
-<span id="feil" role="alert"></span>
-</form>
-<template id="mal"></template>
+<template id="mal">
+<div style="width:100%;max-width:440px;margin:0 auto;min-height:3000px;box-sizing:border-box;padding:52px 22px 150px;background:#F7F3EC;color:#3B2F27;font-family:Inter, system-ui, sans-serif;display:flex;flex-direction:column;gap:26px;overflow:hidden;position:relative">
+<header class="r" style="display:flex;flex-direction:column;gap:14px">
+<a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:56px;height:56px;border-radius:50%;background:#DDE3DC;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#5E6E5E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0114 0"/></svg></span>
+<div><h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:48px;line-height:1">Håkon</h1><span style="font-size:13px;color:#6E5F52">Egne mål, trening og planer</span></div>
+</div>
+</header>
+
+<section class="r" style="animation-delay:.04s;display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Håkons egne</span>
+<div style="background:#EFE8DD;border-radius:20px;padding:6px 16px 4px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Egne mål</span></span><span style="font-size:12px;color:#5E6E5E;border:1px solid #5E6E5E;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Egne avtaler</span></span><span style="font-size:12px;color:#5E6E5E;border:1px solid #5E6E5E;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Trening utenom løpet</span></span><span style="font-size:12px;color:#5E6E5E;border:1px solid #5E6E5E;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div></div>
+<span style="font-size:12px;color:#6E5F52;line-height:1.45">Helse og det som er privat vises bare når Håkon er logget inn.</span>
+</section>
+
+<section class="r" style="animation-delay:.08s;background:#3A3270;color:#FFFFFF;border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden">
+<svg aria-hidden="true" style="position:absolute;right:-10px;bottom:-6px;opacity:.55" width="260" height="110" viewBox="0 0 260 110"><path d="M0 110 L40 70 L70 85 L110 40 L140 62 L180 20 L215 50 L260 30 L260 110 Z" fill="#6A5FB0"/><path d="M20 105 L120 80 L95 70 L190 52 L170 44 L235 28" fill="none" stroke="#E8A08A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9F08A;font-weight:600;position:relative">Team Kneenjas · Håkon og Casper</span>
+<span style="font-family:'Instrument Serif', Georgia, serif;font-size:42px;line-height:1;position:relative">Oslo Bergen Trail 2027</span>
+<div style="display:flex;align-items:baseline;gap:8px;position:relative"><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:72px;line-height:.9;color:#D9F08A">{{dagerTil}}</span><span style="font-size:14px;opacity:.85">dager til start</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;position:relative">
+<span style="background:#D9F08A;color:#3A3270;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">500 km</span>
+<span style="background:#E8A08A;color:#3A3270;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600">15 000 høydemeter</span>
+</div>
+<span style="font-size:12px;opacity:.85;position:relative">1. juli 2027 klokka 08.00 · Soria Moria hotell, Oslo</span>
+</section>
+
+<section class="r" style="animation-delay:.1s;display:flex;flex-direction:column;gap:12px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Denne uka</span>
+<div style="background:#EFE8DD;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px">Uke {{uke.u}}</span><span style="font-size:12px;color:#6E5F52">{{uke.periode}}</span></div>
+<div style="display:flex;align-items:baseline;gap:6px"><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:48px;line-height:1;color:#3A3270">{{uke.km}}</span><span style="font-size:14px;color:#6E5F52">km planlagt · {{uke.fokus}}</span></div>
+<div style="height:8px;border-radius:8px;background:#E4DACC;overflow:hidden"><div style="height:8px;width:0%;background:#6A5FB0;border-radius:8px"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span style="font-size:13px;color:#6E5F52">Løpt så langt denne uka</span><span style="font-size:12px;color:#6A5FB0;border:1px solid #6A5FB0;border-radius:999px;padding:4px 10px;white-space:nowrap">Kobles til Strava</span></div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<div style="background:#EFE8DD;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E5F52">Forrige uke</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1">40,7 km</span></div>
+<div style="background:#EFE8DD;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E5F52">Tid</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1">4 t 14 min</span></div>
+<div style="background:#EFE8DD;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E5F52">Stigning</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1">1 020 m</span></div>
+</div>
+<span style="font-size:11px;color:#6E5F52">Fra Strava, 16. til 22. november. 11 uker på rad.</span>
+</section>
+
+<section class="r" style="animation-delay:.12s;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Veien til start</span><span style="font-size:12px;color:#6E5F52">2 600 km totalt</span></div>
+<div style="background:#FFFFFF;border-radius:22px;padding:16px 14px 12px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:flex-end;gap:2px;height:150px">
+<sc-for list="{{soyler}}" as="b" hint-placeholder-count="31"><button onClick="{{b.pick}}" aria-label="{{b.aria}}" style="flex:1;height:100%;display:flex;align-items:flex-end;padding:0;border:0;background:none;cursor:pointer;min-width:0"><span style="{{b.stil}}"></span></button></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:10px;color:#6E5F52"><span>Nov</span><span>Jan</span><span>Mar</span><span>Mai</span><span>Jul</span></div>
+<div style="border-top:1px solid #E4DACC;padding-top:10px;display:flex;justify-content:space-between;align-items:baseline;gap:12px"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:600">Uke {{valgt.u}} · {{valgt.periode}}</span><span style="font-size:12px;color:#6E5F52">{{valgt.fokus}}</span></span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:30px;color:#3A3270">{{valgt.km}} km</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#6E5F52"><span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#6A5FB0"></span>Trening</span><span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#B8B0DD"></span>Restitusjon og nedtrapping</span><span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#E8A08A"></span>Toppuke</span><span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;border-radius:3px;background:#3A3270"></span>Denne uka</span></div>
+</section>
+
+<section class="r" style="animation-delay:.14s;display:flex;flex-direction:column;gap:6px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Fasene</span>
+<sc-for list="{{faser}}" as="f" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #E4DACC"><span style="{{f.dot}}"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{f.t}}</span><span style="font-size:12px;color:#6E5F52">{{f.p}}</span></span><span style="font-size:12px;color:#6E5F52">{{f.s}}</span></div></sc-for>
+</section>
+
+<section class="r" style="animation-delay:.16s;display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Team Kneenjas</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<div style="background:#DDE3DC;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px">Håkon</span><span style="font-size:12px;color:#6E5F52">Kneet: fyll inn status</span></div>
+<div style="background:#E6E2F2;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px">Casper</span><span style="font-size:12px;color:#6E5F52">Kneet: fyll inn status</span></div>
+</div>
+<div style="background:#EFE8DD;border-radius:20px;padding:6px 16px 4px"><sc-for list="{{L.regler}}" as="c" hint-placeholder-count="4"><button onClick="{{c.toggle}}" aria-pressed="{{c.pressed}}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:50px;padding:8px 0;background:none;border:0;border-top:1px solid #E4DACC;font:inherit;color:#3B2F27;text-align:left;cursor:pointer"><sc-if value="{{c.done}}" hint-placeholder-val="{{false}}"><span class="pop" style="width:24px;height:24px;border-radius:50%;background:#6A5FB0;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if><sc-if value="{{c.open}}" hint-placeholder-val="{{true}}"><span style="width:22px;height:22px;border-radius:50%;border:1.5px solid #6E5F52;flex:none;box-sizing:border-box"></span></sc-if><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="{{c.stil}}">{{c.t}}</span><span style="font-size:11px;color:#6E5F52">{{c.s}}</span></span></button></sc-for></div>
+<span style="font-size:11px;color:#6E5F52;line-height:1.45">Løpsdato og distanse er ikke bekreftet. Uke 26 har 10 km før antatt start.</span>
+</section>
+
+<section class="r" style="animation-delay:.18s;display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Før løpet</span>
+<div style="background:#EFE8DD;border-radius:20px;padding:6px 16px 4px"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Påmelding</span><span style="font-size:11px;color:#6E5F52">bekreft dato og distanse</span></span><span style="font-size:12px;color:#6A5FB0;border:1px solid #6A5FB0;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Utstyr</span><span style="font-size:11px;color:#6E5F52">sko, sekk, staver og lys</span></span><span style="font-size:12px;color:#6A5FB0;border:1px solid #6A5FB0;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Logistikk</span><span style="font-size:11px;color:#6E5F52">overnatting og transport underveis</span></span><span style="font-size:12px;color:#6A5FB0;border:1px solid #6A5FB0;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">Fysioterapeut for knærne</span><span style="font-size:11px;color:#6E5F52">neste time</span></span><span style="font-size:12px;color:#6A5FB0;border:1px solid #6A5FB0;border-radius:999px;padding:4px 10px;white-space:nowrap">Fyll inn</span></div></div>
+</section>
+
+<nav aria-label="Hovedmeny" style="position:absolute;left:12px;right:12px;bottom:24px;background:#EFE8DD;border-radius:28px;padding:10px 8px 12px;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:end;box-shadow:0 8px 24px rgba(59,47,39,.10)">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#6E5F52;text-decoration:none;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span style="font-size:12px">Hjem</span></a>
+<a href="uka.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:12px">Kalender</span></a>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:0"><span style="width:56px;height:56px;margin-top:-30px;border-radius:50%;background:#3B2F27;color:#F7F3EC;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,47,39,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size:12px">Legg til</span></button>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="font-size:12px">Ideer</span></button>
+</nav>
+</div>
+</template>
 <div id="app"></div>
 <script src="dc-lite.js"></script>
 <script>
-(function () {
-  const SIDE = 'hakon';
-  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  let pakke = null;
-  async function hent() { if (!pakke) { const r = await fetch('innhold.json', { cache: 'no-cache' }); pakke = await r.json(); } return pakke; }
-  async function dekrypter(pw) {
-    const p = await hent();
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: p.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const ut = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
-    return JSON.parse(new TextDecoder().decode(ut));
-  }
-  function vis(sider) {
-    const s = sider[SIDE] || sider.index;
-    document.title = s.title;
-    document.getElementById('las').style.display = 'none';
-    const h = document.createElement('div'); h.innerHTML = s.helm;
-    Array.from(h.childNodes).forEach((n) => { if (n.nodeType === 1) document.head.appendChild(n.tagName === 'SCRIPT' ? n : n); });
-    document.getElementById('mal').innerHTML = s.body;
-    const Komp = new Function('DCLogic', s.kode + '\nreturn Component;')(window.DCLogic);
-    startSide(Komp);
-  }
-  function visLas(msg) { const f = document.getElementById('las'); f.style.display = 'flex'; document.getElementById('feil').textContent = msg || ''; }
-  async function prov(pw, lagre) {
-    try { const sider = await dekrypter(pw); if (lagre) try { localStorage.setItem('familiepw', pw); } catch (e) {} vis(sider); return true; }
-    catch (e) { return false; }
-  }
-  document.getElementById('las').addEventListener('submit', async (e) => {
-    e.preventDefault(); const pw = document.getElementById('pw').value.trim();
-    document.getElementById('feil').textContent = 'Åpner…';
-    if (!(await prov(pw, true))) visLas('Feil passord. Prøv igjen.');
-  });
-  let lagret = null; try { lagret = localStorage.getItem('familiepw'); } catch (e) {}
-  (async () => { if (!(lagret && await prov(lagret, false))) visLas(); })();
-})();
+class Component extends DCLogic {
+renderVals() {
+const D = {"regler": [["Juster ved smerter, sykdom eller lite restitusjon", ""], ["Ikke ta igjen tapte kilometer", ""], ["Styrke for knærne to ganger i uka", ""]]};
+const st = this.state || {};
+const ch = st.ch || {};
+const L = {}, P = {};
+Object.keys(D).forEach((k) => {
+L[k] = D[k].map((x, i) => { const id = k + i; const d = !!ch[id]; return { t: x[0], s: x[1] || '', done: d, open: !d, pressed: d ? 'true' : 'false', stil: 'font-size:15px;' + (d ? 'text-decoration:line-through;opacity:.5' : ''), toggle: () => this.setState((s) => { const c = (s && s.ch) || {}; return { ch: { ...c, [id]: !c[id] } }; }) }; });
+const n = L[k].filter((x) => x.done).length;
+P[k] = { n, txt: n + ' av ' + L[k].length, bar: 'height:6px;border-radius:6px;background:#5E6E5E;transition:width .4s ease;width:' + (n / L[k].length * 100) + '%' };
+});
+
+const now = new Date(); now.setHours(0, 0, 0, 0);
+const dager = (y, m, d) => Math.round((new Date(y, m - 1, d) - now) / 86400000);
+const W = [{"u": 48, "d": "2026-11-23", "km": 60, "f": "Oppdatert mål"}, {"u": 49, "d": "2026-11-30", "km": 65, "f": "Rolig volum"}, {"u": 50, "d": "2026-12-07", "km": 70, "f": "Rolig volum"}, {"u": 51, "d": "2026-12-14", "km": 75, "f": "Rolig volum"}, {"u": 52, "d": "2026-12-21", "km": 55, "f": "Restitusjon"}, {"u": 53, "d": "2026-12-28", "km": 65, "f": "Rolig volum"}, {"u": 1, "d": "2027-01-04", "km": 70, "f": "Rolig volum"}, {"u": 2, "d": "2027-01-11", "km": 75, "f": "Rolig volum"}, {"u": 3, "d": "2027-01-18", "km": 55, "f": "Restitusjon"}, {"u": 4, "d": "2027-01-25", "km": 80, "f": "Rolig volum"}, {"u": 5, "d": "2027-02-01", "km": 85, "f": "Rolig volum"}, {"u": 6, "d": "2027-02-08", "km": 90, "f": "Rolig volum"}, {"u": 7, "d": "2027-02-15", "km": 65, "f": "Restitusjon"}, {"u": 8, "d": "2027-02-22", "km": 85, "f": "Rolig volum"}, {"u": 9, "d": "2027-03-01", "km": 90, "f": "Terreng og utholdenhet"}, {"u": 10, "d": "2027-03-08", "km": 95, "f": "Terreng og utholdenhet"}, {"u": 11, "d": "2027-03-15", "km": 70, "f": "Restitusjon"}, {"u": 12, "d": "2027-03-22", "km": 95, "f": "Terreng og utholdenhet"}, {"u": 13, "d": "2027-03-29", "km": 100, "f": "Terreng og utholdenhet"}, {"u": 14, "d": "2027-04-05", "km": 105, "f": "Terreng og utholdenhet"}, {"u": 15, "d": "2027-04-12", "km": 75, "f": "Restitusjon"}, {"u": 16, "d": "2027-04-19", "km": 105, "f": "Terreng og utholdenhet"}, {"u": 17, "d": "2027-04-26", "km": 110, "f": "Terreng og utholdenhet"}, {"u": 18, "d": "2027-05-03", "km": 115, "f": "Terreng og utholdenhet"}, {"u": 19, "d": "2027-05-10", "km": 80, "f": "Restitusjon"}, {"u": 20, "d": "2027-05-17", "km": 110, "f": "Løpsspesifikt"}, {"u": 21, "d": "2027-05-24", "km": 120, "f": "Løpsspesifikt"}, {"u": 22, "d": "2027-05-31", "km": 130, "f": "Toppuke"}, {"u": 23, "d": "2027-06-07", "km": 90, "f": "Nedtrapping"}, {"u": 24, "d": "2027-06-14", "km": 65, "f": "Nedtrapping"}, {"u": 25, "d": "2027-06-21", "km": 40, "f": "Nedtrapping"}, {"u": 26, "d": "2027-06-28", "km": 10, "f": "Før løpsstart"}];
+const start = new Date(2027, 6, 1);
+const dagerTil = Math.max(0, Math.round((start - now) / 86400000));
+const dt = (s) => { const p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const per = (s) => { const a = dt(s); const b = new Date(a.getTime() + 6 * 86400000); const f = (x) => x.getDate() + '.' + (x.getMonth() + 1); return f(a) + ' til ' + f(b); };
+let ci = W.findIndex((w) => { const a = dt(w.d); return now >= a && now < new Date(a.getTime() + 7 * 86400000); });
+if (ci < 0) ci = now < dt(W[0].d) ? 0 : W.length - 1;
+const vi = st.vi === undefined ? ci : st.vi;
+const mx = Math.max(...W.map((w) => w.km));
+const farge = (w, i) => i === ci ? '#3A3270' : w.f === 'Toppuke' ? '#E8A08A' : (w.f === 'Restitusjon' || w.f === 'Nedtrapping' || w.f === 'Før løpsstart') ? '#B8B0DD' : '#6A5FB0';
+const soyler = W.map((w, i) => ({ aria: 'Uke ' + w.u + ', ' + w.km + ' kilometer', pick: () => this.setState({ vi: i }), stil: 'display:block;width:100%;border-radius:4px 4px 2px 2px;transition:opacity .2s ease;height:' + Math.max(4, w.km / mx * 100) + '%;background:' + farge(w, i) + ';opacity:' + (i === vi ? 1 : .8) + ';outline:' + (i === vi ? '2px solid #3B2F27' : 'none') + ';outline-offset:1px' }));
+const fmt = (w) => ({ u: w.u, km: w.km, fokus: w.f, periode: per(w.d) });
+const uke = fmt(W[ci]);
+const valgt = fmt(W[vi]);
+const faser = [['Rolig volum', 'Desember til februar', '60 til 90 km', '#6A5FB0'], ['Terreng og utholdenhet', 'Mars til begynnelsen av mai', '90 til 115 km', '#6A5FB0'], ['Løpsspesifikt', 'Midten av mai', '110 til 120 km', '#6A5FB0'], ['Toppuke', '31. mai til 6. juni', '130 km', '#E8A08A'], ['Nedtrapping', 'Juni', '90 ned til 10 km', '#B8B0DD']].map(([t, p, s, c]) => ({ t, p, s, dot: 'width:12px;height:12px;border-radius:3px;flex:none;background:' + c }));
+
+return { L, P, dagerTil, soyler, uke, valgt, faser };
+}
+}
+
+startSide(Component);
 </script>
 </body>
 </html>

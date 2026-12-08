@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Familieappen">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
+<title>Oss to</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EC}
+a{color:#9A5F6E}a:hover{color:#3B2F27}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ring{from{stroke-dashoffset:1}}
+.r{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .35s ease-out both}
+.ring{animation:ring 1.4s cubic-bezier(.4,0,.2,1) .2s both}
+button:focus-visible{outline:2px solid #3B2F27;outline-offset:2px}
+.tall{font-variant-numeric:tabular-nums}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(153,102,91,.35)}50%{box-shadow:0 0 0 7px rgba(153,102,91,0)}}
+.puls{animation:pulse 2.4s ease-in-out infinite}
+</style>
+
+</head>
+<body>
+<template id="mal">
+<div style="width:100%;max-width:440px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:52px 22px 150px;background:#F7F3EC;color:#3B2F27;font-family:Inter, system-ui, sans-serif;display:flex;flex-direction:column;gap:26px;overflow:hidden;position:relative">
+<header class="r" style="display:flex;flex-direction:column;gap:14px"><a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px;align-self:flex-start"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px"><div><h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:56px;line-height:.95">Oss to</h1><span style="font-size:13px;color:#6E5F52">Håkon og Sunena</span></div>
+<span aria-hidden="true" style="display:flex"><img src="hakon.jpg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #F7F3EC"><img src="sunena.jpg" alt="" width="48" height="48" style="width:48px;height:48px;border-radius:50%;object-fit:cover;margin-left:-12px;box-shadow:0 0 0 3px #F7F3EC"></span></div>
+</header>
+<section class="r" style="animation-delay:.04s;background:#3B2F27;color:#F7F3EC;border-radius:26px;padding:24px 22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#D9CCBB">{{kveldDato}}</span>
+<span style="font-family:'Instrument Serif', Georgia, serif;font-size:36px;line-height:1.05">{{kveldDag}}. En kveld for to.</span>
+<span style="font-size:14px;line-height:1.5;color:#D9CCBB">Fabian legger seg klokka 19. Resten av kvelden er deres.</span>
+</section>
+<section class="r" style="animation-delay:.08s;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Snart, for oss</span>
+<sc-for list="{{snart}}" as="s" hint-placeholder-count="3"><div style="display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid #E4DACC"><span style="width:52px;flex:none;display:flex;flex-direction:column;align-items:center"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px;line-height:1">{{s.d}}</span><span style="font-size:10px;color:#6E5F52">{{s.m}}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">{{s.t}}</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">{{s.u}}</span></span><span style="font-size:12px;color:#6E5F52;white-space:nowrap">{{s.n}}</span></div></sc-for>
+</section>
+<section class="r" style="animation-delay:.12s;display:flex;flex-direction:column;gap:14px"><span style="font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Vår historie</span>
+<sc-for list="{{historie}}" as="h" hint-placeholder-count="4"><div style="display:flex;gap:16px;align-items:baseline"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:30px;line-height:1;width:64px;flex:none;color:#9A5F6E">{{h.aar}}</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;line-height:1.35">{{h.t}}</span><span style="font-size:12px;color:#6E5F52">{{h.d}}</span></span></div></sc-for>
+</section>
+<section class="r" style="animation-delay:.16s;display:flex;flex-direction:column;gap:10px"><span style="font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Ting vi gleder oss til</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px"><sc-for list="{{gleder}}" as="g" hint-placeholder-count="4"><a href="{{g.href}}" style="text-decoration:none;color:#3B2F27;background:#EFE4DD;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:84px;box-sizing:border-box"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:21px;line-height:1.1">{{g.t}}</span><span style="font-size:12px;color:#6E5F52">{{g.u}}</span></a></sc-for></div>
+</section>
+<section class="r" style="animation-delay:.2s;background:#EFE8DD;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Instrument Serif', Georgia, serif;font-size:24px">Mine ideer</span>
+<span style="font-size:13px;color:#6E5F52;line-height:1.45">Gaver, overraskelser og dater. Lagres bare på denne telefonen, så den andre ser det ikke.</span>
+<textarea rows="5" onInput="{{skrivIde}}" aria-label="Mine ideer" placeholder="Den restauranten hun nevnte, en bok til Sant Jordi" style="font:inherit;font-size:15px;padding:12px 14px;border-radius:14px;border:1.5px solid #DCCFBD;background:#FFFFFF;color:#3B2F27;resize:vertical">{{ide}}</textarea>
+</section>
+<nav aria-label="Hovedmeny" style="position:absolute;left:12px;right:12px;bottom:24px;background:#EFE8DD;border-radius:28px;padding:10px 8px 12px;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:end;box-shadow:0 8px 24px rgba(59,47,39,.10)">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#6E5F52;text-decoration:none;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span style="font-size:12px">Hjem</span></a>
+<a href="uka.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:12px">Kalender</span></a>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:0"><span style="width:56px;height:56px;margin-top:-30px;border-radius:50%;background:#3B2F27;color:#F7F3EC;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,47,39,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size:12px">Legg til</span></button>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="font-size:12px">Ideer</span></button>
+</nav>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+/*ANL-START*/
+// Merkedagsmotoren. Én kilde, settes inn i alle sider som trenger den.
+const ANL_DATA = [
+  // Prioritet 1: personlig betydning
+  { id: 'forlovelse', navn: 'Forlovelsesdagen', r: { t: 'fast', m: 4, d: 26, fra: 2026, ord: 'Forlovet i {n} år' }, p: 1, kilde: 'Vår', kat: 'romantikk', tittel: 'Forlovelsesdagen vår', linje: 'Rjukanfossen, 26. april 2026.', enkel: 'Middag for to og bildene fra den dagen.', familie: 'En tur i naturen alle sammen.', sosial: '', romantikk: 'Gjenskape øyeblikket, eller gjøre det til en årlig kjærestetur.', tema: '#9A5F6E' },
+  { id: 'hakon', navn: 'Håkons bursdag', r: { t: 'fast', m: 7, d: 4, fra: 1993, ord: 'Håkon fyller {n}' }, p: 1, kilde: 'Vår', kat: 'bursdag', tittel: 'Håkon har bursdag', linje: 'Samme dag som USAs nasjonaldag.', enkel: 'Frokost ute i hagen.', familie: 'Grill og familie i hagen.', sosial: 'Årlig amerikansk sommerfest med grill, musikk og rødt, hvitt og blått.', romantikk: '', tema: '#5E6E5E' },
+  { id: 'sunena', navn: 'Sunenas bursdag', r: { t: 'fast', m: 7, d: 18, fra: 1993, ord: 'Sunena fyller {n}' }, p: 1, kilde: 'Vår', kat: 'bursdag', tittel: 'Sunena har bursdag', linje: 'Sommer, blomster og folk hun er glad i.', enkel: 'Blomster og frokost.', familie: 'En dag der hun slipper å planlegge noe.', sosial: 'Sommerfest med venner og familie.', romantikk: 'En overraskelse bare dere to vet om.', tema: '#9A5F6E' },
+  { id: 'fabian', navn: 'Fabians bursdag', r: { t: 'fast', m: 9, d: 25, fra: 2025, ord: 'Fabian fyller {n}' }, p: 1, kilde: 'Vår', kat: 'bursdag', tittel: 'Fabian har bursdag', linje: 'Barneselskap og et nytt familiebilde.', enkel: 'Flagg på bordet og favorittfrokost.', familie: 'Årets familiebilde samme dag hvert år.', sosial: 'Barneselskap med besteforeldre og venner.', romantikk: '', tema: '#B5643F' },
+  { id: 'huset', navn: 'Husets årsdag', r: { t: 'fast', m: 9, d: 29, fra: 2024, ord: 'Huset fyller {n} år' }, p: 1, kilde: 'Vår', kat: 'hjem', tittel: 'Husets årsdag', linje: 'Vi tok over Pareliusveien 19 A i 2024.', enkel: 'Se på bildene fra da vi flyttet inn.', familie: 'En god middag hjemme for å feire huset.', sosial: '', romantikk: '', tema: '#66734F' },
+  { id: 'janvi', navn: 'Janvis bursdag', r: { t: 'fast', m: 12, d: 7 }, p: 1, kilde: 'Familie', kat: 'bursdag', tittel: 'Janvi har bursdag', linje: 'En hilsen eller en liten gave gjør dagen.', enkel: 'En melding eller en telefon.', familie: '', sosial: '', romantikk: '', tema: '#8A7346' },
+  { id: 'aneeta', navn: 'Aneetas bursdag', r: { t: 'fast', m: 12, d: 17 }, p: 1, kilde: 'Familie', kat: 'bursdag', tittel: 'Aneeta har bursdag', linje: 'Sunenas mamma.', enkel: 'En hilsen fra barna.', familie: 'En tegning fra Fabian.', sosial: '', romantikk: '', tema: '#8A7346' },
+  { id: 'ellie', navn: 'Ellies bursdag', r: { t: 'fast', m: 12, d: 6, fra: 2026, ord: 'Ellie fyller {n}' }, p: 1, kilde: 'Vår', kat: 'bursdag', tittel: 'Ellie har bursdag', linje: 'Født 6. desember 2026.', enkel: 'Flagg på bordet og et bilde av henne ved siden av fjorårets.', familie: '', sosial: '', romantikk: '', tema: '#9A5F6E' },
+  { id: 'morsdag', navn: 'Morsdag', r: { t: 'ukedag', m: 2, wd: 0, n: 2 }, p: 1, kilde: 'Norsk', kat: 'familie', tittel: 'På søndag feirer vi mamma', linje: 'Andre søndag i februar.', enkel: 'Blomster og frokost på sengen.', familie: 'Familielunsj, eller egentid til Sunena.', sosial: '', romantikk: '', tema: '#9A5F6E', vis: 14 },
+  { id: 'farsdag', navn: 'Farsdag', r: { t: 'ukedag', m: 11, wd: 0, n: 2 }, p: 1, kilde: 'Norsk', kat: 'familie', tittel: 'På søndag feirer vi pappa', linje: 'Andre søndag i november.', enkel: 'Frokost og en tegning.', familie: 'En familietur.', sosial: '', romantikk: '', tema: '#5E6E5E', vis: 14 },
+  { id: 'lillejul', navn: 'Lillejulaften', r: { t: 'fast', m: 12, d: 23 }, p: 1, kilde: 'Norsk', kat: 'jul', tittel: 'Lillejulaften', linje: 'Enkel middag, og vin og øl etter legging.', enkel: 'Ost og skinke.', familie: 'Julefilm og pynt.', sosial: '', romantikk: '', tema: '#6B2E2E', lenke: 'arshjulet.html', vis: 3 },
+  { id: 'julaften', navn: 'Julaften', r: { t: 'fast', m: 12, d: 24 }, p: 1, kilde: 'Norsk', kat: 'jul', tittel: 'Jul i Pareliusveien', linje: 'Planen for 23. til 25. desember ligger i Årshjulet.', enkel: 'Grøt klokka 14.', familie: 'Festmiddag og magi for barna.', sosial: '', romantikk: 'Gavene til hverandre etter klokka 20.', tema: '#6B2E2E', lenke: 'arshjulet.html', vis: 21 },
+  { id: 'nyttar', navn: 'Nyttårsaften', r: { t: 'fast', m: 12, d: 31 }, p: 1, kilde: 'Norsk og spansk', kat: 'fest', tittel: 'Nyttårsaften', linje: 'Årets minner og neste års drømmer.', enkel: 'Festmiddag hjemme.', familie: 'Tolv druer ved midnatt, den spanske måten. Små biter og tilpasset barna.', sosial: 'Middag med venner.', romantikk: 'Skriv ned tre ønsker for året hver.', tema: '#3B2F27', vis: 7 },
+
+  // Prioritet 2: opplevelser og familiekultur
+  { id: 'reyes', navn: 'Helligtrekongersdag', r: { t: 'fast', m: 1, d: 6 }, p: 2, kilde: 'Spansk', kat: 'familie', tittel: 'Día de Reyes', linje: 'En magisk avslutning på julen, uten nye gaver.', enkel: 'Spansk kongekake til frokost.', familie: 'Lang familiefrokost.', sosial: '', romantikk: '', tema: '#B8893A', vis: 7 },
+  { id: 'lohri', navn: 'Lohri', r: { t: 'aar', datoer: { 2027: '2027-01-13', 2028: '2028-01-13' } }, p: 2, kilde: 'Indisk', kat: 'fest', tittel: 'Lohri', linje: 'Indisk vinterfest med bål, musikk og mat.', enkel: 'Bål i hagen og varm drikke.', familie: 'Indisk middag.', sosial: 'Venner rundt bålet.', romantikk: '', tema: '#B5643F', vis: 10 },
+  { id: 'valentin', navn: 'Valentinsdagen', r: { t: 'fast', m: 2, d: 14 }, p: 2, kilde: 'Internasjonal', kat: 'romantikk', tittel: 'Valentinsdagen', linje: 'En kveld for kjærlighet.', enkel: 'Blomster og et kort.', familie: '', sosial: '', romantikk: 'Middag, et brev, eller en natt på hotell.', tema: '#9A5F6E', vis: 21 },
+  { id: 'superbowl', navn: 'Super Bowl', r: { t: 'aar', datoer: { 2027: '2027-02-14' } }, p: 3, kilde: 'Amerikansk', kat: 'fest', tittel: 'Super Bowl', linje: 'I 2027 samme kveld som valentinsdagen.', enkel: 'Burgere og snacks.', familie: '', sosial: 'Sportsfest med venner.', romantikk: '', tema: '#566676', vis: 5 },
+  { id: 'fastelavn', navn: 'Fastelavn', r: { t: 'paske', off: -49 }, p: 2, kilde: 'Norsk', kat: 'familie', tittel: 'Fastelavn', linje: 'Boller, ris og pynt.', enkel: 'Fastelavnsboller.', familie: 'Lag fastelavnsris med Fabian.', sosial: 'Bollefest med familien.', romantikk: '', tema: '#B5643F', vis: 10 },
+  { id: 'holi', navn: 'Holi', r: { t: 'aar', datoer: { 2027: '2027-03-22', 2028: '2028-03-11' } }, p: 2, kilde: 'Indisk', kat: 'fest', tittel: 'Holi', linje: 'Fargefestivalen. Farger, musikk og indisk mat.', enkel: 'Indisk middag hjemme.', familie: 'Fargelek ute med barna.', sosial: 'En stor fargefest med venner og barn.', romantikk: '', tema: '#C0567A', vis: 21 },
+  { id: 'vaffel', navn: 'Vaffeldagen', r: { t: 'fast', m: 3, d: 25 }, p: 2, kilde: 'Norsk', kat: 'sosial', tittel: 'Vaffeldagen', linje: 'Åpent hus med vafler.', enkel: 'Vafler til kvelds.', familie: 'Besteforeldre på besøk.', sosial: 'Vaffelbuffet for naboer og venner.', romantikk: '', tema: '#B8893A', vis: 10 },
+  { id: 'paske', navn: 'Påske', r: { t: 'paske', off: 0 }, p: 2, kilde: 'Norsk', kat: 'familie', tittel: 'Påske', linje: 'Eggjakt, brunsj og fri.', enkel: 'Påskepynt og egg.', familie: 'Eggjakt i hagen.', sosial: 'Påskebrunsj med familie.', romantikk: '', tema: '#B8893A', vis: 21 },
+  { id: 'feria', navn: 'Feria de Abril', r: { t: 'aar', datoer: { 2027: '2027-04-13', 2028: '2028-05-02' } }, p: 2, kilde: 'Spansk', kat: 'fest', tittel: 'Feria de Abril', linje: 'Sevillas vårfest. Flamenco, blomster og tapas.', enkel: 'Tapas hjemme.', familie: 'Blomster og farger i huset.', sosial: 'Spansk temafest med sangria og flamenco.', romantikk: '', tema: '#C0567A', vis: 21 },
+  { id: 'vaisakhi', navn: 'Vaisakhi', r: { t: 'aar', datoer: { 2027: '2027-04-14', 2028: '2028-04-13' } }, p: 3, kilde: 'Indisk', kat: 'fest', tittel: 'Vaisakhi', linje: 'Vårfest fra Punjab.', enkel: 'Indisk mat.', familie: 'Musikk og farger.', sosial: '', romantikk: '', tema: '#B8893A', vis: 5 },
+  { id: 'santjordi', navn: 'Sant Jordi', r: { t: 'fast', m: 4, d: 23 }, p: 2, kilde: 'Spansk', kat: 'romantikk', tittel: 'Roser og bøker', linje: 'Sant Jordi. En katalansk tradisjon som feirer kjærlighet og litteratur.', enkel: 'En rose og en bok.', familie: 'En bok til Fabian også.', sosial: '', romantikk: 'Velg en bok du tror den andre vil elske.', tema: '#9A5F6E', vis: 14 },
+  { id: 'mai17', navn: '17. mai', r: { t: 'fast', m: 5, d: 17 }, p: 2, kilde: 'Norsk', kat: 'fest', tittel: '17. mai', linje: 'Barnas dag.', enkel: 'Flagg og bløtkake.', familie: 'Tog og is.', sosial: 'Champagnefrokost og åpent hus.', romantikk: '', tema: '#6B2E2E', vis: 21 },
+  { id: 'sankthans', navn: 'Sankthans', r: { t: 'fast', m: 6, d: 23 }, p: 2, kilde: 'Norsk og spansk', kat: 'fest', tittel: 'Sankthans', linje: 'Bål og lys, med litt fra spanske Noche de San Juan.', enkel: 'Grill og lyslykter i hagen.', familie: 'Ned til sjøen.', sosial: 'Sommerfest med venner og familie.', romantikk: '', tema: '#B5643F', vis: 21 },
+  { id: 'raksha', navn: 'Raksha Bandhan', r: { t: 'aar', datoer: { 2027: '2027-08-17' } }, p: 2, kilde: 'Indisk', kat: 'familie', tittel: 'Raksha Bandhan', linje: 'Den indiske søskendagen.', enkel: 'Armbånd og en liten gave.', familie: 'En egen tradisjon for Fabian og Ellie.', sosial: 'Familiebesøk.', romantikk: '', tema: '#B8893A', vis: 14 },
+  { id: 'navratri', navn: 'Navratri og Dussehra', r: { t: 'aar', datoer: { 2027: '2027-10-09' } }, p: 2, kilde: 'Indisk', kat: 'fest', tittel: 'Navratri og Dussehra', linje: 'Dans, farger og festmiddag.', enkel: 'Indisk festmiddag.', familie: 'Farger og musikk.', sosial: 'Dansekveld med venner.', romantikk: '', tema: '#C0567A', vis: 14 },
+  { id: 'spania', navn: 'Spanias nasjonaldag', r: { t: 'fast', m: 10, d: 12 }, p: 3, kilde: 'Spansk', kat: 'sosial', tittel: 'Spanias nasjonaldag', linje: 'Tapas, paella og musikk.', enkel: 'Paella til middag.', familie: '', sosial: 'Tapasbuffet med venner.', romantikk: '', tema: '#B5643F', vis: 7 },
+  { id: 'diwali', navn: 'Diwali', r: { t: 'aar', datoer: { 2027: '2027-10-29', 2028: '2028-10-17' } }, p: 2, kilde: 'Indisk', kat: 'fest', tittel: 'Diwali', linje: 'Lysfestivalen. Lys, blomster og søtsaker.', enkel: 'Lys i alle vinduer.', familie: 'Indiske søtsaker og blomster.', sosial: 'Stor middag med familie og venner.', romantikk: '', tema: '#B8893A', vis: 28 },
+  { id: 'halloween', navn: 'Halloween', r: { t: 'fast', m: 10, d: 31 }, p: 2, kilde: 'Amerikansk', kat: 'fest', tittel: 'Halloween', linje: 'Gresskar, lys og utkledning.', enkel: 'Skjære gresskar.', familie: 'Utkledning og godteri.', sosial: 'En årlig halloweenfest for store og små.', romantikk: '', tema: '#B5643F', vis: 28 },
+  { id: 'thanksgiving', navn: 'Thanksgiving', r: { t: 'ukedag', m: 11, wd: 4, n: 4 }, p: 2, kilde: 'Amerikansk', kat: 'sosial', tittel: 'Thanksgiving', linje: 'En kveld rundt langbordet.', enkel: 'Bare oss, en god middag.', familie: 'Besteforeldre eller et vennepar rundt bordet.', sosial: 'En egen årlig Thanksgiving-middag.', romantikk: '', tema: '#8A7346', vis: 21 },
+  { id: 'advent', navn: 'Første søndag i advent', r: { t: 'advent' }, p: 2, kilde: 'Norsk', kat: 'jul', tittel: 'Første advent', linje: 'Julesesongen begynner.', enkel: 'Tenne det første lyset.', familie: 'Pepperkaker og pynt.', sosial: 'Gløgg og juleverksted med venner.', romantikk: '', tema: '#6B2E2E', vis: 14 },
+  { id: 'lucia', navn: 'Lucia', r: { t: 'fast', m: 12, d: 13 }, p: 2, kilde: 'Norsk', kat: 'sosial', tittel: 'Lucia hjemme hos oss', linje: 'Lussekatter, levende lys og noen hyggelige timer rundt bordet.', enkel: 'Lussekatter til frokost.', familie: 'Bake sammen med Fabian.', sosial: 'Åpent hus med lussekatter og gløgg.', romantikk: '', tema: '#B8893A', vis: 21 },
+
+  // Prioritet 3: spontan inspirasjon
+  { id: 'nyttarsdag', navn: 'Nyttårsdag', r: { t: 'fast', m: 1, d: 1 }, p: 3, kilde: 'Norsk', kat: 'familie', tittel: 'Nyttårsdag', linje: 'Lang frokost og årets drømmer.', enkel: 'Lang frokost.', familie: 'En tur ut.', sosial: '', romantikk: 'Skriv ned hva dere gleder dere til i år.', tema: '#566676', vis: 2 },
+  { id: 'klem', navn: 'Klemmedagen', r: { t: 'fast', m: 1, d: 21 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Klemmedagen', linje: 'En god dag for nærhet.', enkel: 'Mange klemmer.', familie: '', sosial: '', romantikk: '', tema: '#9A5F6E', vis: 2 },
+  { id: 'galentine', navn: 'Galentine’s Day', r: { t: 'fast', m: 2, d: 13 }, p: 3, kilde: 'Amerikansk', kat: 'sosial', tittel: 'Venninnedagen', linje: 'Galentine’s Day, dagen før valentinsdagen.', enkel: '', familie: '', sosial: 'Brunsj eller middag med venninner.', romantikk: '', tema: '#C0567A', vis: 5 },
+  { id: 'kvinnedag', navn: 'Kvinnedagen', r: { t: 'fast', m: 3, d: 8 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Kvinnedagen', linje: 'En dag for omtanke.', enkel: 'Blomster.', familie: 'Middag.', sosial: '', romantikk: '', tema: '#9A5F6E', vis: 5 },
+  { id: 'pi', navn: 'Pi-dagen', r: { t: 'fast', m: 3, d: 14 }, p: 3, kilde: 'Internasjonal', kat: 'sosial', tittel: 'Pi-dagen', linje: 'Pizza og pai.', enkel: 'Pizza til middag.', familie: '', sosial: 'En uhøytidelig kveld med venner.', romantikk: '', tema: '#566676', vis: 3 },
+  { id: 'patrick', navn: 'St. Patrick’s Day', r: { t: 'fast', m: 3, d: 17 }, p: 3, kilde: 'Irsk', kat: 'sosial', tittel: 'St. Patrick’s Day', linje: 'Grønt, irsk mat og musikk.', enkel: '', familie: '', sosial: 'Temafest med venner.', romantikk: '', tema: '#66734F', vis: 5 },
+  { id: 'var', navn: 'Vårjevndøgn', r: { t: 'fast', m: 3, d: 20 }, p: 3, kilde: 'Natur', kat: 'hjem', tittel: 'Vårjevndøgn', linje: 'Dagen og natten er like lange.', enkel: 'Vårblomster på bordet.', familie: 'Åpne utesesongen i hagen.', sosial: '', romantikk: '', tema: '#66734F', vis: 3 },
+  { id: 'aprilsnarr', navn: 'Aprilsnarr', r: { t: 'fast', m: 4, d: 1 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Aprilsnarr', linje: 'Familietull.', enkel: 'Et godt aprilsnarr.', familie: '', sosial: '', romantikk: '', tema: '#B8893A', vis: 2 },
+  { id: 'sosken', navn: 'Søskendagen', r: { t: 'fast', m: 4, d: 10 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Søskendagen', linje: 'For Fabian og Ellie.', enkel: 'Et søskenbilde.', familie: 'En liten gave til hverandre.', sosial: '', romantikk: '', tema: '#B5643F', vis: 5 },
+  { id: 'jord', navn: 'Jordens dag', r: { t: 'fast', m: 4, d: 22 }, p: 3, kilde: 'Internasjonal', kat: 'hjem', tittel: 'Jordens dag', linje: 'Plant noe sammen med barna.', enkel: 'Så frø i potter.', familie: 'Et hageprosjekt.', sosial: '', romantikk: '', tema: '#66734F', vis: 5 },
+  { id: 'valborg', navn: 'Valborgsaften', r: { t: 'fast', m: 4, d: 30 }, p: 3, kilde: 'Svensk', kat: 'sosial', tittel: 'Valborgsaften', linje: 'Vårbål og venner.', enkel: '', familie: '', sosial: 'Bål i hagen med venner.', romantikk: '', tema: '#B5643F', vis: 5 },
+  { id: 'mai1', navn: 'Arbeidernes dag', r: { t: 'fast', m: 5, d: 1 }, p: 3, kilde: 'Norsk', kat: 'familie', tittel: 'Fri 1. mai', linje: 'Lang frokost og grill.', enkel: 'Lang frokost.', familie: 'En utflukt.', sosial: 'Åpent hus med grill.', romantikk: '', tema: '#6B2E2E', vis: 3 },
+  { id: 'starwars', navn: 'Star Wars-dagen', r: { t: 'fast', m: 5, d: 4 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Star Wars-dagen', linje: 'Filmkveld og utkledning.', enkel: 'Filmkveld.', familie: '', sosial: '', romantikk: '', tema: '#3B2F27', vis: 2 },
+  { id: 'cinco', navn: 'Cinco de Mayo', r: { t: 'fast', m: 5, d: 5 }, p: 3, kilde: 'Meksikansk', kat: 'sosial', tittel: 'Cinco de Mayo', linje: 'Taco, musikk og farger.', enkel: 'Taco.', familie: '', sosial: 'Meksikansk fest med venner.', romantikk: '', tema: '#B5643F', vis: 3 },
+  { id: 'familiedag', navn: 'Familiedagen', r: { t: 'fast', m: 5, d: 15 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Familiedagen', linje: 'Årets familiebilde?', enkel: 'Familiemiddag.', familie: 'Utflukt og årlig familiebilde.', sosial: '', romantikk: '', tema: '#8A7346', vis: 5 },
+  { id: 'memorial', navn: 'Memorial Day', r: { t: 'ukedag', m: 5, wd: 1, n: -1 }, p: 3, kilde: 'Amerikansk', kat: 'sosial', tittel: 'Memorial Day', linje: 'Amerikansk minnedag.', enkel: 'Amerikansk sommermiddag.', familie: '', sosial: '', romantikk: '', tema: '#566676', vis: 2 },
+  { id: 'himmelfart', navn: 'Kristi himmelfartsdag', r: { t: 'paske', off: 39 }, p: 3, kilde: 'Norsk', kat: 'familie', tittel: 'Langhelg', linje: 'Kristi himmelfart.', enkel: '', familie: 'En utflukt.', sosial: '', romantikk: '', tema: '#66734F', vis: 5 },
+  { id: 'pinse', navn: 'Pinse', r: { t: 'paske', off: 49 }, p: 3, kilde: 'Norsk', kat: 'familie', tittel: 'Pinsehelg', linje: 'Langhelg.', enkel: '', familie: 'Hagefest eller tur.', sosial: '', romantikk: '', tema: '#66734F', vis: 5 },
+  { id: 'barnedag', navn: 'Barnedagen', r: { t: 'fast', m: 6, d: 1 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Barnedagen', linje: 'Is og lek.', enkel: 'Is.', familie: 'En overraskelse for barna.', sosial: '', romantikk: '', tema: '#B5643F', vis: 3 },
+  { id: 'miljo', navn: 'Verdens miljødag', r: { t: 'fast', m: 6, d: 5 }, p: 3, kilde: 'Internasjonal', kat: 'hjem', tittel: 'Miljødagen', linje: 'Natur og hage.', enkel: '', familie: 'Et hageprosjekt.', sosial: '', romantikk: '', tema: '#66734F', vis: 2 },
+  { id: 'juneteenth', navn: 'Juneteenth', r: { t: 'fast', m: 6, d: 19 }, p: 3, kilde: 'Amerikansk', kat: 'sosial', tittel: 'Juneteenth', linje: 'Amerikansk historie og mat.', enkel: '', familie: '', sosial: '', romantikk: '', tema: '#566676', vis: 2 },
+  { id: 'solverv', navn: 'Sommersolverv', r: { t: 'fast', m: 6, d: 21 }, p: 3, kilde: 'Natur', kat: 'hjem', tittel: 'Sommersolverv', linje: 'Årets lengste dag.', enkel: 'Langbord ute og levende lys.', familie: '', sosial: '', romantikk: 'En lang kveld i hagen.', tema: '#B8893A', vis: 3 },
+  { id: 'sjokolade', navn: 'Sjokoladedagen', r: { t: 'fast', m: 7, d: 7 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Sjokoladedagen', linje: 'Sjokoladefondue?', enkel: 'Dessertkveld.', familie: '', sosial: '', romantikk: '', tema: '#6B4A3A', vis: 2 },
+  { id: 'is', navn: 'Isens dag', r: { t: 'ukedag', m: 7, wd: 0, n: 3 }, p: 3, kilde: 'Amerikansk', kat: 'familie', tittel: 'Isens dag', linje: 'Isbar hjemme.', enkel: 'Is med topping.', familie: 'Isbar for barna og venner.', sosial: '', romantikk: '', tema: '#C0567A', vis: 3 },
+  { id: 'egenomsorg', navn: 'Egenomsorgsdagen', r: { t: 'fast', m: 7, d: 24 }, p: 3, kilde: 'Internasjonal', kat: 'romantikk', tittel: 'Egenomsorgsdagen', linje: 'En rolig dag for hverandre.', enkel: 'Egentid til hver.', familie: '', sosial: '', romantikk: 'Spa hjemme.', tema: '#9A5F6E', vis: 3 },
+  { id: 'vennskap', navn: 'Vennskapsdagen', r: { t: 'fast', m: 7, d: 30 }, p: 3, kilde: 'Internasjonal', kat: 'sosial', tittel: 'Vennskapsdagen', linje: 'Nære venner.', enkel: '', familie: '', sosial: 'Middag eller utflukt med venner.', romantikk: '', tema: '#8A7346', vis: 3 },
+  { id: 'hund', navn: 'Hundedagen', r: { t: 'fast', m: 8, d: 26 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Lunas dag', linje: 'Den internasjonale hundedagen.', enkel: 'Ekstra lang skogstur.', familie: 'Hundekake og kos.', sosial: 'Tur med hundevenner.', romantikk: '', tema: '#99665B', vis: 3 },
+  { id: 'labor', navn: 'Labor Day', r: { t: 'ukedag', m: 9, wd: 1, n: 1 }, p: 3, kilde: 'Amerikansk', kat: 'sosial', tittel: 'Labor Day', linje: 'Sommeravslutning.', enkel: '', familie: '', sosial: 'Grill med venner.', romantikk: '', tema: '#566676', vis: 2 },
+  { id: 'besteforeldre', navn: 'Besteforeldredagen', r: { t: 'besteforeldre' }, p: 3, kilde: 'Amerikansk', kat: 'familie', tittel: 'Besteforeldredagen', linje: 'Søndagen etter Labor Day.', enkel: 'Tegninger fra barna.', familie: 'Middag med besteforeldrene.', sosial: '', romantikk: '', tema: '#8A7346', vis: 5 },
+  { id: 'host', navn: 'Høstjevndøgn', r: { t: 'fast', m: 9, d: 22 }, p: 3, kilde: 'Natur', kat: 'hjem', tittel: 'Høstjevndøgn', linje: 'Høstpynt og levende lys.', enkel: 'Eplekake.', familie: 'Høstmiddag.', sosial: '', romantikk: '', tema: '#B5643F', vis: 3 },
+  { id: 'kaffe', navn: 'Kaffedagen', r: { t: 'fast', m: 10, d: 1 }, p: 3, kilde: 'Internasjonal', kat: 'sosial', tittel: 'Kaffedagen', linje: 'Kaffebar hjemme.', enkel: '', familie: '', sosial: 'Brunsj med venner.', romantikk: '', tema: '#6B4A3A', vis: 2 },
+  { id: 'kanel', navn: 'Kanelbollens dag', r: { t: 'fast', m: 10, d: 4 }, p: 3, kilde: 'Svensk', kat: 'sosial', tittel: 'Kanelbollens dag', linje: 'Hjemmebakst og kaffe.', enkel: 'Bake boller.', familie: '', sosial: 'Åpent hus.', romantikk: '', tema: '#B8893A', vis: 3 },
+  { id: 'mat', navn: 'Verdens matvaredag', r: { t: 'fast', m: 10, d: 16 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Matdagen', linje: 'Prøv en ny rett.', enkel: 'En ny rett til middag.', familie: '', sosial: '', romantikk: '', tema: '#66734F', vis: 2 },
+  { id: 'allehelgen', navn: 'Allehelgensdag', r: { t: 'ukedag', m: 11, wd: 0, n: 1 }, p: 3, kilde: 'Norsk', kat: 'familie', tittel: 'Allehelgensdag', linje: 'Minner og levende lys.', enkel: 'Tenne et lys.', familie: 'Familiehistorier.', sosial: '', romantikk: '', tema: '#3B2F27', vis: 3 },
+  { id: 'vennlighet', navn: 'Vennlighetsdagen', r: { t: 'fast', m: 11, d: 13 }, p: 3, kilde: 'Internasjonal', kat: 'sosial', tittel: 'Vennlighetsdagen', linje: 'Gjør noe fint for noen.', enkel: '', familie: '', sosial: '', romantikk: '', tema: '#8A7346', vis: 2 },
+  { id: 'mannsdag', navn: 'Mannsdagen', r: { t: 'fast', m: 11, d: 19 }, p: 3, kilde: 'Internasjonal', kat: 'familie', tittel: 'Mannsdagen', linje: 'En dag for omtanke.', enkel: '', familie: '', sosial: '', romantikk: '', tema: '#5E6E5E', vis: 2 },
+  { id: 'vintersolverv', navn: 'Vintersolverv', r: { t: 'fast', m: 12, d: 21 }, p: 3, kilde: 'Natur', kat: 'hjem', tittel: 'Vintersolverv', linje: 'Fra nå blir dagene lengre.', enkel: 'Peis og levende lys.', familie: '', sosial: '', romantikk: '', tema: '#3B2F27', vis: 2 },
+  { id: 'juledag', navn: 'Første juledag', r: { t: 'fast', m: 12, d: 25 }, p: 3, kilde: 'Norsk', kat: 'jul', tittel: 'Første juledag', linje: 'Kosedag. Film, lek og god mat.', enkel: '', familie: '', sosial: '', romantikk: '', tema: '#6B2E2E', vis: 1, lenke: 'arshjulet.html' },
+  { id: 'andrejuledag', navn: 'Andre juledag', r: { t: 'fast', m: 12, d: 26 }, p: 3, kilde: 'Norsk', kat: 'sosial', tittel: 'Andre juledag', linje: 'Uformelt med venner og familie.', enkel: '', familie: '', sosial: 'Rester og venner.', romantikk: '', tema: '#6B2E2E', vis: 2 }
+];
+const ANL_VIS = { 1: 21, 2: 21, 3: 5 };
+const ANL_MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+const anlPaske = (y) => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451); return new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1); };
+const anlUkedag = (y, m, wd, n) => { if (n > 0) { const f = new Date(y, m - 1, 1); const add = (wd - f.getDay() + 7) % 7; return new Date(y, m - 1, 1 + add + 7 * (n - 1)); } const l = new Date(y, m, 0); const sub = (l.getDay() - wd + 7) % 7; return new Date(y, m - 1, l.getDate() - sub); };
+const anlDato = (r, y) => {
+  if (r.t === 'fast') return new Date(y, r.m - 1, r.d);
+  if (r.t === 'ukedag') return anlUkedag(y, r.m, r.wd, r.n);
+  if (r.t === 'paske') { const p = anlPaske(y); return new Date(y, p.getMonth(), p.getDate() + r.off); }
+  if (r.t === 'advent') { const j = new Date(y, 11, 24); const back = j.getDay() === 0 ? 7 : j.getDay(); return new Date(y, 11, 24 - back - 21); }
+  if (r.t === 'besteforeldre') { const l = anlUkedag(y, 9, 1, 1); return new Date(y, 8, l.getDate() + 6); }
+  if (r.t === 'aar') { const s = r.datoer[y]; if (!s) return null; const p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  return null;
+};
+const anlLes = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const anlSkriv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+// Alle kommende anledninger fra og med i dag, ett år frem.
+const anlKommende = (idag) => {
+  const ut = [];
+  for (const a of ANL_DATA) {
+    for (const y of [idag.getFullYear(), idag.getFullYear() + 1]) {
+      const d = anlDato(a.r, y); if (!d) continue;
+      const n = Math.round((d - idag) / 86400000);
+      if (n < 0 || n > 366) continue;
+      const ord = a.r.ord && a.r.fra ? a.r.ord.replace('{n}', String(d.getFullYear() - a.r.fra)) : '';
+      ut.push(Object.assign({}, a, { dato: d, n, nokkel: a.id + '-' + d.getFullYear(), ord, vindu: a.vis || ANL_VIS[a.p] }));
+      break;
+    }
+  }
+  return ut.sort((x, y) => x.n - y.n);
+};
+const anlNar = (a) => (a.n === 0 ? 'I dag' : a.n === 1 ? 'I morgen' : 'Om ' + a.n + ' dager');
+const anlDatoTxt = (a) => a.dato.getDate() + '. ' + ANL_MND[a.dato.getMonth()];
+// Ett kort til forsiden. Personlige dager vinner når de er tre dager unna eller mindre, ellers den nærmeste av personlige og familiekultur, og spontane bare når ingenting annet passer.
+const anlForside = (liste, skjult) => {
+  const synlig = liste.filter((a) => a.n <= a.vindu && !(skjult || {})[a.nokkel] && !a.ikkeForside);
+  const naerP1 = synlig.filter((a) => a.p === 1 && a.n <= 3);
+  if (naerP1.length) return naerP1[0];
+  const p12 = synlig.filter((a) => a.p <= 2).sort((x, y) => (x.n - (x.p === 1 ? 2 : 0)) - (y.n - (y.p === 1 ? 2 : 0)));
+  if (p12.length) return p12[0];
+  return synlig[0] || null;
+};
+/*ANL-SLUTT*/
+const now = new Date(); now.setHours(0, 0, 0, 0);
+const MN = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+const fre = new Date(now); fre.setDate(now.getDate() + ((5 - now.getDay() + 7) % 7));
+const kveldDag = now.getDay() === 5 ? 'I kveld' : 'Fredag';
+const kveldDato = now.getDay() === 5 ? 'I dag' : fre.getDate() + '. ' + MN[fre.getMonth()];
+const ROM = ['forlovelse', 'hakon', 'sunena', 'valentin', 'santjordi', 'egenomsorg', 'nyttar'];
+const snart = anlKommende(now).filter((a) => ROM.includes(a.id) || a.kat === 'romantikk').slice(0, 4).map((a) => ({ d: String(a.dato.getDate()), m: MN[a.dato.getMonth()].slice(0, 3), t: a.tittel, u: a.romantikk || a.linje, n: anlNar(a) }));
+const HIST = [['2024-09-29', 'Vi tok over huset i Pareliusveien'], ['2025-09-25', 'Fabian kom til verden'], ['2026-04-26', 'Forlovet ved Rjukanfossen'], ['2026-12-06', 'Ellie kom til verden']];
+const historie = HIST.map(([s, t]) => { const p = s.split('-'); return { aar: p[0], t, d: +p[2] + '. ' + MN[+p[1] - 1] }; });
+const nJul = Math.round((new Date(now.getFullYear(), 11, 24) - now) / 86400000);
+const gleder = [{ t: 'Ellies første jul', u: 'Med fem i huset', href: 'ellie.html' }, { t: 'Jul i Pareliusveien', u: nJul >= 0 ? 'Om ' + nJul + ' dager' : 'Neste år', href: 'arshjulet.html' }, { t: 'Bryllupet', u: 'En dag som bare er vår', href: 'fremtid.html' }, { t: 'Afrika', u: 'Neste store eventyr', href: 'opplevelser.html' }];
+const ide = (anlLes('ossToIde') || '');
+return { kveldDag, kveldDato, snart, historie, gleder, ide, skrivIde: (e) => anlSkriv('ossToIde', e.target.value) };
+}
+}
+
+startSide(Component);
+</script>
+</body>
+</html>

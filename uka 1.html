@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Familieappen">
+<meta name="theme-color" content="#F7F3EC">
+<meta name="robots" content="noindex,nofollow">
+<link rel="apple-touch-icon" href="ikon.png">
+<link rel="manifest" href="manifest.json">
+<title>Uka</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F3EC}
+a{color:#A27A3E}a:hover{color:#3B2F27}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ring{from{stroke-dashoffset:1}}
+.r{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .35s ease-out both}
+.ring{animation:ring 1.4s cubic-bezier(.4,0,.2,1) .2s both}
+button:focus-visible{outline:2px solid #3B2F27;outline-offset:2px}
+.tall{font-variant-numeric:tabular-nums}
+</style>
+
+</head>
+<body>
+<template id="mal">
+<div style="width:100%;max-width:440px;margin:0 auto;min-height:3400px;box-sizing:border-box;padding:52px 22px 150px;background:#F7F3EC;color:#3B2F27;font-family:Inter, system-ui, sans-serif;display:flex;flex-direction:column;gap:26px;overflow:hidden;position:relative">
+<header class="r" style="display:flex;flex-direction:column;gap:14px">
+<a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:56px;height:56px;border-radius:50%;background:#F1E6D3;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A27A3E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg></span>
+<div><h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:48px;line-height:1">Uka</h1><span style="font-size:13px;color:#6E5F52">Nå, i dag og dagene fremover</span></div>
+</div>
+</header>
+
+<section class="r" style="animation-delay:.04s;background:#EFE8DD;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{harNa}}" hint-placeholder-val="{{false}}"><div style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6E5F52">Nå</span><span class="tall" style="font-size:12px;color:#6E5F52">{{klokka}}</span></div><span style="font-family:'Instrument Serif', Georgia, serif;font-size:28px;line-height:1.1">{{naTittel}}</span><span style="font-size:13px;color:#6E5F52">{{naUnder}}</span></div></sc-if>
+<sc-if value="{{harNeste}}" hint-placeholder-val="{{true}}"><div style="{{nesteStil}}"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6E5F52">Neste</span><span style="font-size:16px;line-height:1.35">{{nesteTekst}}</span></div></sc-if>
+</section>
+
+<sc-if value="{{harIdag}}" hint-placeholder-val="{{true}}"><section class="r" style="animation-delay:.07s;display:flex;flex-direction:column;gap:8px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">I dag</span>
+<sc-for list="{{idag}}" as="e" hint-placeholder-count="4"><div style="{{e.rad}}"><span class="tall" style="width:52px;flex:none;font-size:13px;color:#6E5F52">{{e.tid}}</span><span style="{{e.dot}}"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{e.t}}</span><span style="font-size:12px;color:#6E5F52">{{e.s}}</span></span><span style="font-size:11px;color:#6E5F52">{{e.status}}</span></div></sc-for>
+</section></sc-if>
+
+<section class="r" style="animation-delay:.1s;display:flex;flex-direction:column;gap:12px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">De neste dagene</span>
+<sc-for list="{{dagListe}}" as="d" hint-placeholder-count="5">
+<div style="display:flex;gap:14px;padding-bottom:14px;border-bottom:1px solid #E4DACC">
+<span style="width:50px;height:54px;border-radius:14px;background:#F1E6D3;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none"><span style="font-size:10px;color:#6E5F52;text-transform:uppercase;letter-spacing:.08em">{{d.uk}}</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1">{{d.dag}}</span><span style="font-size:10px;color:#6E5F52">{{d.mnd}}</span></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+<span style="font-size:12px;color:#6E5F52">{{d.navn}}</span>
+<sc-for list="{{d.e}}" as="e" hint-placeholder-count="2"><div style="display:flex;gap:10px;align-items:flex-start"><span style="{{e.dot}}"></span><span style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0"><span style="font-size:15px">{{e.t}}</span><span style="font-size:12px;color:#6E5F52;line-height:1.35">{{e.s}}</span></span><span class="tall" style="font-size:12px;color:#6E5F52;white-space:nowrap">{{e.tid}}</span></div></sc-for>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:#6E5F52"><sc-for list="{{forklaring}}" as="f" hint-placeholder-count="5"><span style="display:flex;align-items:center;gap:5px"><span style="{{f.dot}}"></span>{{f.t}}</span></sc-for></div>
+</section>
+
+<section class="r" style="animation-delay:.13s;display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Høydepunkter</span>
+<div style="background:#EEDFE3;border-radius:22px;padding:18px;display:flex;align-items:center;gap:16px">
+<img src="ellie.jpg" alt="" width="56" height="56" style="width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none">
+<a href="ellie.html" style="display:flex;flex-direction:column;gap:2px;text-decoration:none;color:inherit"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1.05">Ellie er her</span><span style="font-size:12px;color:#6E5F52">{{tilTermin}} · født 6. desember</span></a>
+</div>
+<div style="background:#EFE8DD;border-radius:20px;padding:6px 16px 4px"><div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;font-size:15px"><span>Janvi har bursdag</span><span class="tall" style="font-size:12px;color:#6E5F52">7. desember · om {{tilJanvi}} dager</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #E4DACC;font-size:15px"><span style="display:flex;flex-direction:column;gap:2px"><span>Aneeta har bursdag</span><span style="font-size:11px;color:#6E5F52">Sunenas mamma</span></span><span class="tall" style="font-size:12px;color:#6E5F52">17. desember · om {{tilAneeta}} dager</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #E4DACC;font-size:15px"><span>Nissedag i barnehagen</span><span class="tall" style="font-size:12px;color:#6E5F52">18. desember</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:48px;border-top:1px solid #E4DACC;font-size:15px"><span>Julaften</span><span class="tall" style="font-size:12px;color:#6E5F52">om {{tilJul}} dager</span></div>
+</div>
+</section>
+
+<section class="r" style="animation-delay:.16s;display:flex;flex-direction:column;gap:6px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Barnehagen i desember</span>
+<sc-for list="{{bhg}}" as="e" hint-placeholder-count="6"><div style="{{e.rad}}"><span class="tall" style="width:52px;flex:none;font-size:13px;color:#6E5F52">{{e.dato}}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{e.t}}</span><span style="font-size:12px;color:#6E5F52;line-height:1.35">{{e.s}}</span></span></div></sc-for>
+<span style="font-size:11px;color:#6E5F52;margin-top:4px">Fra kalenderen til Symrahagen og Mariannes hus.</span>
+</section>
+
+<section class="r" style="animation-delay:.19s;display:flex;flex-direction:column;gap:6px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Helligdager og merkedager</span>
+<sc-for list="{{hel}}" as="e" hint-placeholder-count="6"><div style="{{e.rad}}"><span class="tall" style="width:52px;flex:none;font-size:13px;color:#6E5F52">{{e.dato}}</span><span style="flex:1;font-size:15px">{{e.t}}</span><span style="font-size:11px;color:#6E5F52">{{e.om}}</span></div></sc-for>
+</section>
+
+<nav aria-label="Hovedmeny" style="position:absolute;left:12px;right:12px;bottom:24px;background:#EFE8DD;border-radius:28px;padding:10px 8px 12px;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:end;box-shadow:0 8px 24px rgba(59,47,39,.10)">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#6E5F52;text-decoration:none;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span style="font-size:12px">Hjem</span></a>
+<a href="uka.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:12px">Kalender</span></a>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:0"><span style="width:56px;height:56px;margin-top:-30px;border-radius:50%;background:#3B2F27;color:#F7F3EC;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,47,39,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size:12px">Legg til</span></button>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="font-size:12px">Ideer</span></button>
+</nav>
+</div>
+</template>
+<div id="app"></div>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+renderVals() {
+const D = {};
+const st = this.state || {};
+const ch = st.ch || {};
+const L = {}, P = {};
+Object.keys(D).forEach((k) => {
+L[k] = D[k].map((x, i) => { const id = k + i; const d = !!ch[id]; return { t: x[0], s: x[1] || '', done: d, open: !d, pressed: d ? 'true' : 'false', stil: 'font-size:15px;' + (d ? 'text-decoration:line-through;opacity:.5' : ''), toggle: () => this.setState((s) => { const c = (s && s.ch) || {}; return { ch: { ...c, [id]: !c[id] } }; }) }; });
+const n = L[k].filter((x) => x.done).length;
+P[k] = { n, txt: n + ' av ' + L[k].length, bar: 'height:6px;border-radius:6px;background:#A27A3E;transition:width .4s ease;width:' + (n / L[k].length * 100) + '%' };
+});
+
+const now = new Date(); now.setHours(0, 0, 0, 0);
+const dager = (y, m, d) => Math.round((new Date(y, m - 1, d) - now) / 86400000);
+const E = [{"d": "2026-11-28", "t": "14:00", "e": "", "n": "Fabian og Luna i Ski", "s": "", "k": "fam", "h": ["Pakk klart for Fabian: skift, vintertøy og kosedyr", "Pakk klart for Luna: mat, bånd og godbiter", "Fyll vannflaske og snacks til turen"]}, {"d": "2026-11-28", "t": "16:00", "e": "17:00", "n": "Julebord med jentene", "s": "Sunena", "k": "fam", "h": []}, {"d": "2026-11-28", "t": "16:00", "e": "17:00", "n": "Pynte til jul sammen hjemme", "s": "", "k": "fam", "h": []}, {"d": "2026-11-28", "t": "16:00", "e": "18:00", "n": "Man Utd mot Brentford", "s": "Old Trafford", "k": "fot", "h": []}, {"d": "2026-11-29", "t": "", "e": "", "n": "Første søndag i advent", "s": "", "k": "hel", "h": []}, {"d": "2026-12-02", "t": "09:00", "e": "13:00", "n": "Treffdag i barnehagen", "s": "Ryggsekk med mat, drikke og sitteunderlag. Pepperkakehus", "k": "bhg", "h": ["Ryggsekk med mat og drikke", "Sitteunderlag"]}, {"d": "2026-12-02", "t": "14:30", "e": "15:30", "n": "Fabian på helsestasjonen", "s": "Vaksine", "k": "fam", "h": ["Hent tidlig i barnehagen"]}, {"d": "2026-12-02", "t": "21:15", "e": "23:15", "n": "Newcastle mot Man Utd", "s": "St. James' Park", "k": "fot", "h": []}, {"d": "2026-12-04", "t": "19:00", "e": "23:00", "n": "Julebord med gutta", "s": "Håkon", "k": "fam", "h": ["Avtal hvem som har Fabian på kvelden"]}, {"d": "2026-12-05", "t": "16:00", "e": "18:00", "n": "Man Utd mot Coventry", "s": "Old Trafford", "k": "fot", "h": []}, {"d": "2026-12-06", "t": "", "e": "", "n": "Andre søndag i advent", "s": "", "k": "hel", "h": []}, {"d": "2026-12-07", "t": "", "e": "", "n": "Janvi har bursdag", "s": "", "k": "hoy", "h": ["Kjøp gave eller send hilsen"]}, {"d": "2026-12-09", "t": "08:30", "e": "", "n": "Turdag i barnehagen", "s": "Går 08.30. Ryggsekk med mat, drikke og sitteunderlag", "k": "bhg", "h": ["Ryggsekk med mat og drikke", "Sitteunderlag", "Ekstra varme klær"]}, {"d": "2026-12-10", "t": "", "e": "", "n": "Lussekattebaking i barnehagen", "s": "", "k": "bhg", "h": []}, {"d": "2026-12-11", "t": "08:30", "e": "09:30", "n": "Luciafeiring i barnehagen", "s": "Ute", "k": "bhg", "h": ["Varme klær, feiringen er ute"]}, {"d": "2026-12-13", "t": "", "e": "", "n": "Tredje søndag i advent", "s": "", "k": "hel", "h": []}, {"d": "2026-12-16", "t": "", "e": "", "n": "Kinodag i barnehagen", "s": "", "k": "bhg", "h": []}, {"d": "2026-12-17", "t": "", "e": "", "n": "Aneeta har bursdag", "s": "Sunenas mamma", "k": "hoy", "h": ["Kjøp gave eller blomster"]}, {"d": "2026-12-18", "t": "", "e": "", "n": "Nissedag i barnehagen", "s": "Julegavene barna har laget kommer med hjem", "k": "bhg", "h": []}, {"d": "2026-12-20", "t": "", "e": "", "n": "Fjerde søndag i advent", "s": "", "k": "hel", "h": []}, {"d": "2026-12-23", "t": "13:00", "e": "", "n": "Barnehagen stenger klokka 13", "s": "", "k": "bhg", "h": ["Hent før klokka 13"]}, {"d": "2026-12-23", "t": "17:00", "e": "18:00", "n": "Enkel middag", "s": "Ost og skinke, vin og øl etter legging", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "", "e": "", "n": "Julaften", "s": "", "k": "hel", "h": []}, {"d": "2026-12-24", "t": "08:30", "e": "09:30", "n": "Felles frokost", "s": "Tur ut med barna og Luna etterpå", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "11:30", "e": "13:00", "n": "Fabian sover", "s": "", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "12:30", "e": "13:00", "n": "Reisen til julestjernen", "s": "", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "14:00", "e": "15:00", "n": "Grøt", "s": "Pappa lager", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "17:00", "e": "18:00", "n": "Julemiddag", "s": "Mamma lager", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "18:00", "e": "19:00", "n": "Dessert og gaver til barna", "s": "", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "19:00", "e": "20:00", "n": "Bading og legging", "s": "", "k": "fam", "h": []}, {"d": "2026-12-24", "t": "20:00", "e": "22:00", "n": "De voksne åpner gaver", "s": "", "k": "fam", "h": []}, {"d": "2026-12-25", "t": "", "e": "", "n": "Første juledag", "s": "", "k": "hel", "h": []}, {"d": "2026-12-25", "t": "", "e": "", "n": "Kosedag", "s": "Film, lek og god mat", "k": "fam", "h": []}, {"d": "2026-12-26", "t": "", "e": "", "n": "Andre juledag", "s": "", "k": "hel", "h": []}, {"d": "2026-12-28", "t": "", "e": "", "n": "Juleferie i barnehagen", "s": "Til og med 30. desember", "k": "bhg", "h": []}, {"d": "2026-12-31", "t": "", "e": "", "n": "Nyttårsaften", "s": "", "k": "hel", "h": []}, {"d": "2027-01-01", "t": "", "e": "", "n": "Første nyttårsdag", "s": "", "k": "hel", "h": []}];
+const K = { fam: ['#3B2F27', 'Familien'], bhg: ['#B5643F', 'Barnehagen'], fot: ['#566676', 'Fotball'], hel: ['#7E8C6A', 'Helligdag'], hoy: ['#9A5F6E', 'Høydepunkt'] };
+const real = new Date();
+const minNa = real.getHours() * 60 + real.getMinutes();
+const mm = (t) => { if (!t) return null; const p = t.split(':'); return +p[0] * 60 + +p[1]; };
+const dt = (s) => { const p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const dg = (s) => Math.round((dt(s) - now) / 86400000);
+const tidT = (e) => e.t ? (e.t.replace(':', '.') + (e.e ? ' til ' + e.e.replace(':', '.') : '')) : 'Hele dagen';
+const dot = (k) => 'width:10px;height:10px;border-radius:50%;flex:none;margin-top:5px;background:' + K[k][0];
+const UK = ['Søn', 'Man', 'Tir', 'Ons', 'Tor', 'Fre', 'Lør'];
+const UKL = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag'];
+const MN = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
+const MNL = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+const iDag = E.filter((e) => dg(e.d) === 0).sort((a, b) => (mm(a.t) || 0) - (mm(b.t) || 0));
+const status = (e) => { const s = mm(e.t), sl = e.e ? mm(e.e) : (s === null ? null : s + 180); if (s === null) return 'pågår'; if (minNa < s) return 'kommer'; if (minNa < sl) return 'pågår'; return 'ferdig'; };
+const idag = iDag.map((e) => { const s = status(e); return { t: e.n, s: e.s, tid: e.t ? e.t.replace(':', '.') : 'Dagen', status: s === 'pågår' ? 'Nå' : s === 'ferdig' ? 'Ferdig' : '', dot: dot(e.k), rad: 'display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #E4DACC;' + (s === 'ferdig' ? 'opacity:.45' : '') }; });
+const pa = iDag.filter((e) => status(e) === 'pågår');
+const kom = iDag.filter((e) => status(e) === 'kommer');
+const senere = E.filter((e) => dg(e.d) > 0).sort((a, b) => dg(a.d) - dg(b.d) || (mm(a.t) || 0) - (mm(b.t) || 0));
+let naTittel, naUnder;
+if (pa.length) { naTittel = pa.map((e) => e.n).join(' · '); naUnder = pa.map((e) => tidT(e)).join(', '); }
+else { naTittel = ''; naUnder = ''; }
+const nesteStil = 'display:flex;flex-direction:column;gap:3px;' + (pa.length ? 'border-top:1px solid #E4DACC;padding-top:10px' : '');
+const nx = kom[0] || senere[0];
+const nesteTekst = nx ? (dg(nx.d) === 0 ? 'Klokka ' + nx.t.replace(':', '.') + ': ' + nx.n : (dg(nx.d) === 1 ? 'I morgen' : UKL[dt(nx.d).getDay()].charAt(0).toUpperCase() + UKL[dt(nx.d).getDay()].slice(1) + ' ' + dt(nx.d).getDate() + '. ' + MNL[dt(nx.d).getMonth()]) + ': ' + nx.n) : '';
+const grupper = {};
+senere.filter((e) => dg(e.d) <= 10).forEach((e) => { (grupper[e.d] = grupper[e.d] || []).push(e); });
+const dagListe = Object.keys(grupper).map((d) => { const x = dt(d); const n = dg(d); return { uk: UK[x.getDay()], dag: String(x.getDate()), mnd: MN[x.getMonth()], navn: n === 1 ? 'I morgen' : 'Om ' + n + ' dager', e: grupper[d].map((e) => ({ t: e.n, s: e.s, tid: e.t ? e.t.replace(':', '.') : '', dot: dot(e.k) })) }; });
+const forklaring = Object.keys(K).map((k) => ({ t: K[k][1], dot: 'width:9px;height:9px;border-radius:50%;background:' + K[k][0] }));
+const fDato = (d) => dt(d).getDate() + '. ' + MN[dt(d).getMonth()];
+const rad = (d) => 'display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid #E4DACC;' + (dg(d) < 0 ? 'opacity:.4' : '');
+const bhg = E.filter((e) => e.k === 'bhg').map((e) => ({ t: e.n, s: [e.t ? tidT(e) : '', e.s].filter(Boolean).join(' · '), dato: fDato(e.d), rad: rad(e.d) }));
+const hel = E.filter((e) => e.k === 'hel').map((e) => { const n = dg(e.d); return { t: e.n, dato: fDato(e.d), om: n < 0 ? '' : n === 0 ? 'I dag' : n === 1 ? 'I morgen' : 'om ' + n + ' dager', rad: rad(e.d) + 'align-items:center' }; });
+const eD = Math.max(0, -dg('2026-12-06'));
+const tilTermin = eD === 0 ? 'Født i dag' : eD < 14 ? (eD === 1 ? '1 dag gammel' : eD + ' dager gammel') : Math.floor(eD / 7) + ' uker gammel';
+const tilJul = Math.max(0, dg('2026-12-24'));
+const tilJanvi = Math.max(0, dg('2026-12-07'));
+const tilAneeta = Math.max(0, dg('2026-12-17'));
+const klokka = String(real.getHours()).padStart(2, '0') + '.' + String(real.getMinutes()).padStart(2, '0');
+
+return { L, P, klokka, harNa: pa.length > 0, nesteStil, harIdag: idag.length > 0, naTittel, naUnder, harNeste: !!nx, nesteTekst, idag, tomIdag: idag.length === 0, dagListe, forklaring, tilTermin, tilJul, tilJanvi, tilAneeta, bhg, hel };
+}
+}
+
+startSide(Component);
+</script>
+</body>
+</html>

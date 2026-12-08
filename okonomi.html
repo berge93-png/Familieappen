@@ -10,64 +10,302 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="ikon.png">
 <link rel="manifest" href="manifest.json">
-<title>Familieappen</title>
+<title>Økonomi</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-html,body{margin:0;background:#F7F3EC}
-#las{max-width:400px;margin:0 auto;min-height:100vh;box-sizing:border-box;padding:90px 26px;font-family:-apple-system,system-ui,sans-serif;color:#3B2F27;display:none;flex-direction:column;gap:14px}
-#las h1{font-family:Georgia,serif;font-weight:400;font-size:40px;margin:0}
-#las p{margin:0;color:#5E5044;font-size:15px;line-height:1.5}
-#las input{font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid #DCCFBD;background:#fff;color:#3B2F27}
-#las button{min-height:50px;border-radius:14px;border:0;background:#3B2F27;color:#F7F3EC;font:inherit;font-size:16px;cursor:pointer}
-#feil{color:#B5643F;font-size:14px;min-height:20px}
+body{margin:0;background:#F7F3EC}
+a{color:#3B2F27}a:hover{color:#000}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.r{animation:rise .55s cubic-bezier(.2,.7,.2,1) both}
+.pop{animation:pop .35s ease-out both}
+.vokse{transform-origin:left;animation:grow .9s cubic-bezier(.2,.7,.2,1) .2s both}
+button:focus-visible{outline:2px solid #3B2F27;outline-offset:2px}
+.tall{font-variant-numeric:tabular-nums}
 </style>
+
 </head>
 <body>
-<form id="las" autocomplete="on">
-<h1>Familieappen</h1>
-<p>Skriv inn familiepassordet. Telefonen husker det etterpå.</p>
-<input id="pw" type="password" autocomplete="current-password" aria-label="Familiepassord" placeholder="Passord">
-<button type="submit">Åpne</button>
-<span id="feil" role="alert"></span>
-</form>
-<template id="mal"></template>
+<template id="mal">
+<div style="width:100%;max-width:440px;margin:0 auto;min-height:3600px;box-sizing:border-box;padding:52px 22px 150px;background:#F7F3EC;color:#3B2F27;font-family:Inter, system-ui, sans-serif;display:flex;flex-direction:column;gap:24px;overflow:hidden;position:relative">
+
+<header class="r" style="display:flex;flex-direction:column;gap:14px">
+<a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
+<div style="display:flex;align-items:center;gap:14px">
+<span style="width:56px;height:56px;border-radius:50%;background:#E1E5E8;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#566676" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></span>
+<div style="flex:1"><h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:48px;line-height:1">Økonomi</h1>
+<span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#6E5F52"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>Bare for Håkon og Sunena</span></div>
+</div>
+</header>
+
+<nav aria-label="Deler av økonomisiden" class="r" style="animation-delay:.03s;display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{deler}}" as="d" hint-placeholder-count="3"><button onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.style}}"><span style="{{d.num}}">{{d.n}}</span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1.1">{{d.t}}</span><span style="font-size:12px;opacity:.75">{{d.u}}</span></span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></sc-for>
+</nav>
+
+<sc-if value="{{d1}}" hint-placeholder-val="{{true}}">
+<section class="r" style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;justify-content:space-between;background:#EFE8DD;border-radius:18px;padding:6px">
+<button onClick="{{forrige}}" aria-label="Forrige måned" style="width:44px;height:44px;border-radius:14px;border:0;background:#F7F3EC;color:#3B2F27;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span style="display:flex;flex-direction:column;align-items:center"><span style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6E5F52">Budsjett for</span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:24px;line-height:1.1">{{mndNavn}}</span></span>
+<button onClick="{{neste}}" aria-label="Neste måned" style="width:44px;height:44px;border-radius:14px;border:0;background:#F7F3EC;color:#3B2F27;cursor:pointer;display:flex;align-items:center;justify-content:center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+<div style="background:#EFE8DD;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#6E5F52">Inn</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:25px;line-height:1">{{innSum}}</span></div>
+<div style="background:#EFE8DD;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#6E5F52">Ut</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:25px;line-height:1">{{utSum}}</span></div>
+<div style="{{igjenStil}}"><span style="font-size:11px;opacity:.8">Igjen</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:25px;line-height:1">{{igjen}}</span></div>
+</div>
+<span style="font-size:13px;color:#6E5F52;line-height:1.45">{{mndTekst}}</span>
+</section>
+
+<section class="r" style="animation-delay:.05s;display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Hvor pengene går</span>
+<div class="vokse" style="display:flex;gap:2px;height:30px">
+<sc-for list="{{stolpe}}" as="g" hint-placeholder-count="5"><div style="{{g.bar}}"></div></sc-for>
+</div>
+<span style="font-size:12px;color:#6E5F52">Trykk på en gruppe for å se postene. Trykk på en post for å endre beløpet.</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{grupper}}" as="g" hint-placeholder-count="6">
+<button onClick="{{g.toggle}}" aria-expanded="{{g.on}}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:0;background:none;border:0;border-top:1px solid #E4DACC;font:inherit;color:#3B2F27;text-align:left;cursor:pointer">
+<span style="{{g.dot}}"></span><span style="flex:1;font-family:'Instrument Serif', Georgia, serif;font-size:22px">{{g.g}}</span><span class="tall" style="font-size:15px;font-weight:500">{{g.sumT}}</span><svg aria-hidden="true" style="{{g.pil}}" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<sc-if value="{{g.on}}" hint-placeholder-val="{{false}}"><div class="r" style="background:#EFE8DD;border-radius:16px;padding:4px 14px;margin:0 0 10px">
+<sc-for list="{{g.items}}" as="i" hint-placeholder-count="4">
+<button onClick="{{i.pick}}" aria-expanded="{{i.editA}}" style="display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 0;background:none;border:0;border-bottom:1px solid #E4DACC;font:inherit;color:#3B2F27;text-align:left;cursor:pointer">
+<span style="display:flex;flex-direction:column;gap:2px;min-width:0"><span style="{{i.navnStil}}">{{i.n}}</span><span style="font-size:11px;color:#6E5F52">{{i.k}}</span></span>
+<span style="display:flex;align-items:center;gap:8px;flex:none"><sc-if value="{{i.endret}}" hint-placeholder-val="{{false}}"><span style="font-size:10px;color:#566676;border:1px solid #566676;border-radius:999px;padding:2px 7px">endret</span></sc-if><span class="tall" style="{{i.belStil}}">{{i.vT}}</span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E5F52" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span>
+</button>
+<sc-if value="{{i.edit}}" hint-placeholder-val="{{false}}"><div class="r" style="background:#F7F3EC;border-radius:14px;padding:12px;margin:8px 0 10px;display:flex;flex-direction:column;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;color:#6E5F52">{{i.n}} per måned, i kroner</span>
+<input type="number" inputmode="numeric" min="0" step="100" value="{{i.v}}" onInput="{{i.set}}" style="font:inherit;font-size:26px;font-family:'Instrument Serif', Georgia, serif;padding:8px 12px;border-radius:12px;border:1.5px solid #E4DACC;background:#FFFFFF;color:#3B2F27;width:100%;box-sizing:border-box"></label>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px">
+<button onClick="{{i.m1000}}" style="min-height:44px;border-radius:12px;border:0;background:#EFE8DD;font:inherit;font-size:14px;color:#3B2F27;cursor:pointer">−1 000</button>
+<button onClick="{{i.m100}}" style="min-height:44px;border-radius:12px;border:0;background:#EFE8DD;font:inherit;font-size:14px;color:#3B2F27;cursor:pointer">−100</button>
+<button onClick="{{i.p100}}" style="min-height:44px;border-radius:12px;border:0;background:#EFE8DD;font:inherit;font-size:14px;color:#3B2F27;cursor:pointer">+100</button>
+<button onClick="{{i.p1000}}" style="min-height:44px;border-radius:12px;border:0;background:#EFE8DD;font:inherit;font-size:14px;color:#3B2F27;cursor:pointer">+1 000</button>
+</div>
+<div style="display:flex;gap:8px">
+<button onClick="{{i.reset}}" style="flex:1;min-height:44px;border-radius:12px;border:1px solid #E4DACC;background:none;font:inherit;font-size:14px;color:#6E5F52;cursor:pointer">Tilbake til {{i.origT}}</button>
+<button onClick="{{i.lukk}}" style="flex:1;min-height:44px;border-radius:12px;border:0;background:#3B2F27;font:inherit;font-size:14px;color:#F7F3EC;cursor:pointer">Ferdig</button>
+</div>
+<span style="font-size:11px;color:#6E5F52;line-height:1.4">Endringen gjelder alle måneder fremover der posten er med.</span>
+</div></sc-if>
+</sc-for>
+</div></sc-if>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{d2}}" hint-placeholder-val="{{false}}">
+<section class="r" style="background:#3B2F27;color:#F7F3EC;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9CCBB">Igjen å rydde opp</span>
+<span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:54px;line-height:.95">{{restT}}</span>
+<div style="height:10px;border-radius:10px;background:rgba(247,243,236,.18);overflow:hidden"><div style="{{fremdrift}}"></div></div>
+<div style="display:flex;justify-content:space-between;font-size:13px;color:#D9CCBB"><span>{{ferdigTekst}}</span><span>{{betaltT}} betalt</span></div>
+</section>
+
+<div class="r" style="animation-delay:.04s;background:#EFE8DD;border-radius:18px;padding:14px 16px;font-size:13px;line-height:1.5;color:#3B2F27">Summen i regnearket viser 350 879 kr. Fire saker er ikke tatt med i formelen, så riktig total er 459 600 kr før det som er betalt.</div>
+
+<section class="r" style="animation-delay:.06s;display:flex;flex-direction:column;gap:6px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">De neste ukene</span>
+<sc-for list="{{snart}}" as="x" hint-placeholder-count="6"><div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #E4DACC"><span style="{{x.datoStil}}"><span style="font-size:15px;font-weight:600;line-height:1">{{x.dag}}</span><span style="font-size:10px">{{x.mnd}}</span></span><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">{{x.n}}</span><span style="font-size:11px;color:#6E5F52">{{x.naar}}</span></span><span class="tall" style="font-size:14px;white-space:nowrap">{{x.bT}}</span></div></sc-for>
+</section>
+
+<section class="r" style="animation-delay:.08s;display:flex;flex-direction:column;gap:8px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Alle saker</span>
+<span style="font-size:12px;color:#6E5F52">Trykk på en sak når den er betalt.</span>
+<sc-for list="{{gruppe}}" as="p" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><span style="{{p.dot}}"></span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:22px">{{p.t}}</span></div>
+<sc-for list="{{p.saker}}" as="g" hint-placeholder-count="4">
+<button onClick="{{g.toggle}}" aria-pressed="{{g.betaltA}}" style="display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 0;background:none;border:0;border-bottom:1px solid #E4DACC;font:inherit;color:#3B2F27;text-align:left;cursor:pointer">
+<sc-if value="{{g.betalt}}" hint-placeholder-val="{{false}}"><span class="pop" style="width:26px;height:26px;border-radius:50%;background:#7E8C6A;display:flex;align-items:center;justify-content:center;flex:none"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></sc-if><sc-if value="{{g.open}}" hint-placeholder-val="{{true}}"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #6E5F52;flex:none;box-sizing:border-box"></span></sc-if>
+<span style="flex:1;display:flex;flex-direction:column;gap:3px;min-width:0"><span style="{{g.navnStil}}">{{g.n}}</span><span style="font-size:11px;color:#6E5F52;line-height:1.35">{{g.linje}}</span></span>
+<span class="tall" style="{{g.belStil}}">{{g.bT}}</span>
+</button>
+</sc-for>
+</sc-for>
+<span style="font-size:12px;color:#6E5F52;margin-top:8px;line-height:1.45">Kontonumre, KID og saksnumre ligger i regnearket og vises ikke her.</span>
+</section>
+</sc-if>
+
+<sc-if value="{{d3}}" hint-placeholder-val="{{false}}">
+<section class="r" style="display:flex;flex-direction:column;gap:10px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Datoene som avgjør</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{vei}}" as="v" hint-placeholder-count="6"><div style="display:flex;gap:14px"><div style="display:flex;flex-direction:column;align-items:center;width:12px;flex:none"><span style="width:10px;height:10px;border-radius:50%;margin-top:5px;border:1.5px solid #566676;box-sizing:border-box"></span><span style="flex:1;width:1px;background:#E4DACC;margin-top:4px"></span></div><div style="padding-bottom:20px;display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;color:#6E5F52">{{v.d}}</span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1.1">{{v.t}}</span><span style="font-size:13px;color:#6E5F52;line-height:1.4">{{v.l}}</span></div></div></sc-for>
+</div>
+</section>
+<section class="r" style="animation-delay:.05s;background:#3B2F27;color:#F7F3EC;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9CCBB">Fra mars 2027</span>
+<span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:44px;line-height:1">−27 331 kr</span>
+<span style="font-size:13px;color:#D9CCBB;line-height:1.45">i måneden hvis familielånet stopper og alt annet er som i dag. Det er dette tallet som må bli null før mars.</span>
+</section>
+<section class="r" style="animation-delay:.08s;display:flex;flex-direction:column;gap:8px">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52">Det som kan lukke gapet</span>
+<sc-for list="{{tiltak}}" as="t" hint-placeholder-count="5"><div style="display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:15px">{{t.n}}</span><span style="font-size:11px;color:#6E5F52">{{t.k}}</span></span><span class="tall" style="font-size:15px;color:#5E6B47;white-space:nowrap">{{t.bT}}</span></div></sc-for>
+<span style="font-size:12px;color:#6E5F52;line-height:1.45">Beløpene er det budsjettet selv sier kan spares. Kutt i mat og abonnementer er fylt inn som forslag og bør justeres.</span>
+</section>
+</sc-if>
+
+<sc-if value="{{d4}}" hint-placeholder-val="{{false}}">
+<section class="r" style="background:#3B2F27;color:#F7F3EC;border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9CCBB">Det dere eier, minus gjeld</span>
+<span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:52px;line-height:.95">{{formueT}}</span>
+<span style="font-size:13px;color:#D9CCBB;line-height:1.45">Med boligen regnet som {{boligValgT}} og Eventum verdsatt til {{selskapT}}. Tall som mangler er ikke med ennå.</span>
+</section>
+
+<section class="r" style="animation-delay:.04s;background:#EFE8DD;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px">Boligen</span><a href="huset.html" style="font-size:13px;color:#566676">Se huset</a></div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:6px">
+<div style="background:#F7F3EC;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E5F52">Kjøpt</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1">11,6 mill.</span><span style="font-size:10px;color:#6E5F52">august 2024</span></div>
+<sc-for list="{{boligValg}}" as="b" hint-placeholder-count="2"><button onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="{{b.stil}}"><span style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.75">{{b.t}}</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:22px;line-height:1">{{b.vT}}</span><span style="font-size:10px;opacity:.75">{{b.u}}</span></button></sc-for>
+</div>
+<div style="display:flex;gap:2px;height:30px">
+<div style="flex:11;background:#3B2F27;border-radius:8px 3px 3px 8px;display:flex;align-items:center;padding-left:10px;color:#F7F3EC;font-size:11px">Lån ca. 11 mill.</div>
+<div style="{{ekBar}}">{{ekKortT}}</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:#6E5F52">Egenkapital før salgskostnader</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:28px">{{ekT}}</span></div>
+</section>
+
+<section class="r" style="animation-delay:.08s;background:#EFE8DD;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px">Aksjer i Eventum</span><span style="font-size:13px;color:#6E5F52">10 prosent</span></div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:11px;color:#6E5F52">Selskapet verdt</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:28px;line-height:1">{{selskapT}}</span></span>
+<span style="display:flex;flex-direction:column;gap:2px;text-align:right"><span style="font-size:11px;color:#6E5F52">Deres andel</span><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:40px;line-height:1;color:#5E6B47">{{andelT}}</span></span>
+</div>
+<label style="display:flex;flex-direction:column;gap:4px"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Verdien av Eventum</span><input type="range" min="0" max="{{trinnMax}}" step="1" value="{{trinn}}" onInput="{{setTrinn}}" style="width:100%;accent-color:#5E6B47;height:30px"></label>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#6E5F52"><span>500 000</span><span>10 mill.</span><span>2016-nivå, 100 mill.</span></div>
+<span style="font-size:13px;color:#6E5F52;line-height:1.45">{{eventumTekst}}</span>
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:10px;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:13px">Investert november 2025</span><span style="font-size:11px;color:#6E5F52">100 005 kr i emisjonen, kurs 5 og 10 kr</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><span class="tall" style="font-size:15px;font-weight:600;color:#5E6B47">{{avkT}}</span><span style="font-size:11px;color:#6E5F52">{{avkX}}</span></span></div>
+<div style="background:#F7F3EC;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#6E5F52">Verdien over tid</span>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>2016, toppen</span><span class="tall" style="font-weight:600">ca. 50–100 mill.</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Mai 2025</span><span class="tall">ca. 620 000</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>November 2025, etter emisjon</span><span class="tall">ca. 1,51 mill.</span></div>
+<div style="display:flex;justify-content:space-between;font-size:13px"><span>Juni 2026, beregnet</span><span class="tall">ca. 1,6–1,7 mill.</span></div>
+<span style="font-size:11px;color:#6E5F52;line-height:1.4">Beregnede verdier, ikke en bekreftet markedsverdi.</span>
+</div>
+</section>
+
+<section class="r" style="animation-delay:.12s;display:flex;flex-direction:column">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52;margin-bottom:6px">Gjeld utenom boliglånet</span>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Gjeld i ryddeplanen</span><span style="font-size:11px;color:#6E5F52">Oppdateres når saker krysses av</span></span><span class="tall" style="font-size:14px;white-space:nowrap;">{{gjeldT}}</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Familielånet</span><span style="font-size:11px;color:#6E5F52">Utbetalt til og med februar 2027. Plan for tilbakebetaling fylles inn</span></span><span class="tall" style="font-size:14px;white-space:nowrap;">168 000 kr</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="font-size:14px">Studielån, begge</span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC;border-bottom:1px solid #E4DACC"><span style="font-size:14px">Billån, restgjeld</span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+</section>
+
+<section class="r" style="animation-delay:.16s;display:flex;flex-direction:column">
+<span style="margin:0;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6E5F52;margin-bottom:6px">Mangler for å se hele bildet</span>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Sparing og buffer</span><span style="font-size:11px;color:#6E5F52">Saldo, og hvor mange måneder den dekker</span></span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="font-size:14px">Fabians fond</span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="font-size:14px">Bilens verdi</span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Pensjon</span><span style="font-size:11px;color:#6E5F52">Ordning i jobb og egen sparing</span></span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Livs- og uføreforsikring</span><span style="font-size:11px;color:#6E5F52">Hvem er dekket, og for hvor mye</span></span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid #E4DACC;border-bottom:1px solid #E4DACC"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px">Skatt</span><span style="font-size:11px;color:#6E5F52">Restskatt, forskuddsskatt og frister</span></span><span style="font-size:12px;color:#566676;border:1px solid #566676;border-radius:999px;padding:3px 9px">Fyll inn</span></div>
+</section>
+</sc-if>
+
+<nav aria-label="Hovedmeny" style="position:absolute;left:12px;right:12px;bottom:24px;background:#EFE8DD;border-radius:28px;padding:10px 8px 12px;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));align-items:end;box-shadow:0 8px 24px rgba(59,47,39,.10)">
+<a href="index.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#6E5F52;text-decoration:none;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span style="font-size:12px">Hjem</span></a>
+<a href="uka.html" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px;text-decoration:none"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span style="font-size:12px">Kalender</span></a>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:0"><span style="width:56px;height:56px;margin-top:-30px;border-radius:50%;background:#3B2F27;color:#F7F3EC;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(59,47,39,.25)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span style="font-size:12px">Legg til</span></button>
+<button type="button" style="display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;cursor:pointer;font:inherit;color:#6E5F52;padding:6px 0;min-height:44px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg><span style="font-size:12px">Ideer</span></button>
+</nav>
+</div>
+</template>
 <div id="app"></div>
 <script src="dc-lite.js"></script>
 <script>
-(function () {
-  const SIDE = 'okonomi';
-  const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  let pakke = null;
-  async function hent() { if (!pakke) { const r = await fetch('innhold.json', { cache: 'no-cache' }); pakke = await r.json(); } return pakke; }
-  async function dekrypter(pw) {
-    const p = await hent();
-    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
-    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(p.salt), iterations: p.it, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    const ut = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(p.iv) }, key, b64(p.ct));
-    return JSON.parse(new TextDecoder().decode(ut));
-  }
-  function vis(sider) {
-    const s = sider[SIDE] || sider.index;
-    document.title = s.title;
-    document.getElementById('las').style.display = 'none';
-    const h = document.createElement('div'); h.innerHTML = s.helm;
-    Array.from(h.childNodes).forEach((n) => { if (n.nodeType === 1) document.head.appendChild(n.tagName === 'SCRIPT' ? n : n); });
-    document.getElementById('mal').innerHTML = s.body;
-    const Komp = new Function('DCLogic', s.kode + '\nreturn Component;')(window.DCLogic);
-    startSide(Komp);
-  }
-  function visLas(msg) { const f = document.getElementById('las'); f.style.display = 'flex'; document.getElementById('feil').textContent = msg || ''; }
-  async function prov(pw, lagre) {
-    try { const sider = await dekrypter(pw); if (lagre) try { localStorage.setItem('familiepw', pw); } catch (e) {} vis(sider); return true; }
-    catch (e) { return false; }
-  }
-  document.getElementById('las').addEventListener('submit', async (e) => {
-    e.preventDefault(); const pw = document.getElementById('pw').value.trim();
-    document.getElementById('feil').textContent = 'Åpner…';
-    if (!(await prov(pw, true))) visLas('Feil passord. Prøv igjen.');
-  });
-  let lagret = null; try { lagret = localStorage.getItem('familiepw'); } catch (e) {}
-  (async () => { if (!(lagret && await prov(lagret, false))) visLas(); })();
-})();
+class Component extends DCLogic {
+renderVals() {
+const B = [{"g": "Inntekter", "c": "#9BAA80", "inn": true, "items": [{"key": "inn-sunena", "n": "Sunenas lønn", "b": 56000, "k": "Netto", "fra": null, "til": null}, {"key": "inn-hakon", "n": "Håkons lønn", "b": 28000, "k": "Varierer, juster ved behov", "fra": null, "til": null}, {"key": "inn-familielan", "n": "Familielån", "b": 28000, "k": "Til og med februar 2027", "fra": null, "til": 202702}, {"key": "inn-utleie", "n": "Fast utleie", "b": 15000, "k": "Skattefritt", "fra": null, "til": null}, {"key": "inn-strom", "n": "Strøm fra leietaker", "b": 1100, "k": "Snitt", "fra": null, "til": null}, {"key": "inn-foreldre", "n": "Foreldrepenger", "b": 2000, "k": "Til barnehagen fra november", "fra": null, "til": null}]}, {"g": "Bolig", "c": "#3B2F27", "inn": false, "items": [{"key": "ut-boliglan", "n": "Boliglån", "b": 63000, "k": "", "fra": null, "til": null}, {"key": "ut-stromogoppvarming", "n": "Strøm og oppvarming", "b": 7500, "k": "", "fra": null, "til": null}, {"key": "ut-sameieogkommunaleavgifter", "n": "Sameie og kommunale avgifter", "b": 3000, "k": "", "fra": null, "til": null}, {"key": "ut-boligforsikring", "n": "Boligforsikring", "b": 2700, "k": "", "fra": null, "til": null}, {"key": "ut-boligvedlikehold", "n": "Boligvedlikehold", "b": 750, "k": "Snitt", "fra": null, "til": null}, {"key": "ut-internett", "n": "Internett", "b": 700, "k": "", "fra": null, "til": null}]}, {"g": "Sparing og studielån", "c": "#566676", "inn": false, "items": [{"key": "ut-sparing", "n": "Sparing", "b": 10000, "k": "Langsiktig og kortsiktig", "fra": null, "til": null}, {"key": "ut-studielansunena", "n": "Studielån Sunena", "b": 5000, "k": "Utsettelse søkt til mai 2027", "fra": null, "til": null}, {"key": "ut-fabiansfond", "n": "Fabians fond", "b": 2000, "k": "Settes på pause ved behov", "fra": null, "til": null}, {"key": "ut-studielanhakon", "n": "Studielån Håkon", "b": 1500, "k": "Utsettelse søkt til mai 2027", "fra": null, "til": null}]}, {"g": "Familien", "c": "#B5643F", "inn": false, "items": [{"key": "ut-matoghusholdning", "n": "Mat og husholdning", "b": 9000, "k": "Kan kuttes noe", "fra": null, "til": null}, {"key": "ut-barnehage", "n": "Barnehage", "b": 2470, "k": "", "fra": null, "til": null}, {"key": "ut-barn", "n": "Barn", "b": 2000, "k": "", "fra": null, "til": null}, {"key": "ut-hund", "n": "Hund", "b": 1500, "k": "Snitt, med forsikring", "fra": null, "til": null}, {"key": "ut-helse", "n": "Helse", "b": 1400, "k": "Begge", "fra": null, "til": null}, {"key": "ut-andreforsikringer", "n": "Andre forsikringer", "b": 1000, "k": "Innbo, hund og annet", "fra": null, "til": null}]}, {"g": "Bil", "c": "#7E8C6A", "inn": false, "items": [{"key": "ut-billan", "n": "Billån", "b": 5661, "k": "Selges innen 1. mars 2027 hvis lønnen ikke er stabil", "fra": null, "til": null}, {"key": "ut-bilforsikring", "n": "Bilforsikring", "b": 2400, "k": "", "fra": null, "til": null}, {"key": "ut-ladingogdrivstoff", "n": "Lading og drivstoff", "b": 500, "k": "", "fra": null, "til": null}, {"key": "ut-bom", "n": "Bom", "b": 500, "k": "", "fra": null, "til": null}, {"key": "ut-parkering", "n": "Parkering", "b": 500, "k": "", "fra": null, "til": null}]}, {"g": "Annet", "c": "#C29A5B", "inn": false, "items": [{"key": "ut-kafklaergaverogannet", "n": "Kafé, klær, gaver og annet", "b": 5000, "k": "", "fra": null, "til": null}, {"key": "ut-abonnementer", "n": "Abonnementer", "b": 1350, "k": "Kan reduseres", "fra": null, "til": null}, {"key": "ut-mobil", "n": "Mobil", "b": 700, "k": "Over til Eventum fra desember", "fra": null, "til": 202611}]}];
+const D = {"inn": [{"n": "Sunenas lønn", "b": 56000, "c": "Netto"}, {"n": "Håkons lønn", "b": 28000, "c": "Varierer"}, {"n": "Familielån", "b": 28000, "c": "Til og med februar 2027"}, {"n": "Fast utleie", "b": 15000, "c": "Skattefritt"}, {"n": "Strøm fra leietaker", "b": 1100, "c": "Snitt"}, {"n": "Foreldrepenger", "b": 2000, "c": "Til barnehagen fra november"}], "ut": [{"g": "Bolig", "c": "#3B2F27", "items": [{"n": "Boliglån", "b": 63000, "k": ""}, {"n": "Strøm og oppvarming", "b": 7500, "k": ""}, {"n": "Sameie og kommunale avgifter", "b": 3000, "k": ""}, {"n": "Boligforsikring", "b": 2700, "k": ""}, {"n": "Boligvedlikehold", "b": 750, "k": "Snitt"}, {"n": "Internett", "b": 700, "k": ""}]}, {"g": "Sparing og studielån", "c": "#566676", "items": [{"n": "Sparing", "b": 10000, "k": "Langsiktig og kortsiktig"}, {"n": "Studielån Sunena", "b": 5000, "k": "Utsettelse søkt til mai 2027"}, {"n": "Fabians fond", "b": 2000, "k": "Settes på pause ved behov"}, {"n": "Studielån Håkon", "b": 1500, "k": "Utsettelse søkt til mai 2027"}]}, {"g": "Familien", "c": "#B5643F", "items": [{"n": "Mat og husholdning", "b": 9000, "k": "Kan kuttes noe"}, {"n": "Barnehage", "b": 2470, "k": ""}, {"n": "Barn", "b": 2000, "k": ""}, {"n": "Hund", "b": 1500, "k": "Snitt, med forsikring"}, {"n": "Helse", "b": 1400, "k": "Begge"}, {"n": "Andre forsikringer", "b": 1000, "k": "Innbo, hund og annet"}]}, {"g": "Bil", "c": "#7E8C6A", "items": [{"n": "Billån", "b": 5661, "k": "Selges innen 1. mars 2027 hvis lønnen ikke stabiliseres"}, {"n": "Bilforsikring", "b": 2400, "k": ""}, {"n": "Lading og drivstoff", "b": 500, "k": ""}, {"n": "Bom", "b": 500, "k": ""}, {"n": "Parkering", "b": 500, "k": ""}]}, {"g": "Annet", "c": "#C29A5B", "items": [{"n": "Kafé, klær, gaver og annet", "b": 5000, "k": ""}, {"n": "Abonnementer", "b": 1350, "k": "Kan reduseres"}, {"n": "Mobil", "b": 700, "k": "Over til Eventum fra desember"}]}], "gj": [{"id": 0, "n": "Strøm, Namsfogden", "b": 42141.03, "f": "2026-11-16", "steg": "Ferdig betalt", "pri": 0, "k": "Alvorlig", "ferdig": true}, {"id": 1, "n": "Oslo tingrett, kredittkort", "b": 195000, "f": "2026-12-13", "steg": "Betale", "pri": 1, "k": "Må innfris for å stoppe tvangssalg", "ferdig": false}, {"id": 2, "n": "Storebrand boliglån hos Intrum", "b": 23923.02, "f": "2026-11-30", "steg": "Betale", "pri": 1, "k": "Øker med 7 000 kr i måneden", "ferdig": false}, {"id": 3, "n": "Bilforsikring Tryg", "b": 8648.57, "f": "2026-10-07", "steg": "Betale", "pri": 1, "k": "Stengevarsel", "ferdig": false}, {"id": 4, "n": "Viken Fiber, internett", "b": 1638.37, "f": "2026-11-19", "steg": "Betale", "pri": 1, "k": "Stengevarsel", "ferdig": false}, {"id": 5, "n": "Trafikkbot, Skatteetaten", "b": 16101, "f": "2026-11-24", "steg": "Betale", "pri": 1, "k": "Inkasso", "ferdig": false}, {"id": 6, "n": "COEO Inkasso", "b": 2388.63, "f": "", "steg": "Betale", "pri": 2, "k": "Faktura må hentes ut", "ferdig": false}, {"id": 7, "n": "Storebrand boliglån", "b": 68814.22, "f": "2026-11-30", "steg": "Forhandle", "pri": 2, "k": "Rentefritak er bedt om", "ferdig": false}, {"id": 8, "n": "Tryg forsikring", "b": 872.55, "f": "2026-11-27", "steg": "Sjekkes", "pri": 2, "k": "Inkasso", "ferdig": false}, {"id": 9, "n": "Fair Collection", "b": 39575.45, "f": "2026-12-01", "steg": "Betale", "pri": 2, "k": "Parkering og bomringer", "ferdig": false}, {"id": 10, "n": "Axactor, billån", "b": 4995.98, "f": "2026-11-30", "steg": "Betale", "pri": 2, "k": "Purring", "ferdig": false}, {"id": 11, "n": "Kredinor", "b": 55501.07, "f": "", "steg": "Forhandle", "pri": 3, "k": "Flere saker samlet", "ferdig": false}, {"id": 12, "n": "Lånekassen", "b": 0, "f": "", "steg": "Venter", "pri": 3, "k": "Betaling utsatt, positivt", "ferdig": false}], "vei": [{"d": "30. november", "t": "Fire forfall samme dag", "l": "Intrum, Storebrand, Axactor og avtale om renter"}, {"d": "13. desember", "t": "Kredittkortet i Oslo tingrett", "l": "195 000 kr må være innfridd for at tvangssalget trekkes"}, {"d": "Desember", "t": "Mobilen over til Eventum", "l": "700 kr mindre i måneden"}, {"d": "Februar 2027", "t": "Siste utbetaling fra familielånet", "l": "Fra mars mangler 28 000 kr i måneden hvis inntekten ikke øker"}, {"d": "1. mars 2027", "t": "Beslutning om bilen", "l": "Selges hvis lønnen ikke er stabil, sparer rundt 9 500 kr i måneden"}, {"d": "Mai 2027", "t": "Utsettelsen på studielån slutter", "l": "6 500 kr i måneden, hvis utsettelsen innvilges"}]};
+const st = this.state || {};
+const kr = (v) => Math.round(v).toLocaleString('nb-NO') + ' kr';
+const aktiv = st.del || 1;
+const DEL = [['Måneden', 'Inn, ut og hva som er igjen'], ['Ryddeplanen', 'Gjeld og inkasso, én sak av gangen'], ['Veien videre', 'Datoene og tallene som avgjør'], ['Formue', 'Bolig, aksjer og gjeld samlet']];
+const deler = DEL.map((d, i) => { const on = aktiv === i + 1; return { n: String(i + 1), t: d[0], u: d[1], on: on ? 'true' : 'false', pick: () => this.setState({ del: i + 1 }), style: 'display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:10px 16px 10px 10px;border-radius:18px;border:0;cursor:pointer;font:inherit;text-align:left;box-sizing:border-box;transition:background .25s ease;' + (on ? 'background:#3B2F27;color:#F7F3EC' : 'background:#EFE8DD;color:#3B2F27'), num: 'width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none;background:#F7F3EC;color:' + (on ? '#3B2F27' : '#6E5F52') }; });
+const MN = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
+const mi = st.m || 0;
+const y0 = 2026, m0 = 10;
+const tot = m0 + mi;
+const yr = y0 + Math.floor(tot / 12), mm = tot % 12;
+const ym = yr * 100 + mm + 1;
+const mndNavn = MN[mm].charAt(0).toUpperCase() + MN[mm].slice(1) + ' ' + yr;
+const ed = st.ed || {};
+const apen = st.g || {};
+const verdi = (it) => ed[it.key] !== undefined ? ed[it.key] : it.b;
+const aktivI = (it) => (!it.fra || ym >= it.fra) && (!it.til || ym <= it.til);
+const settV = (key, v) => this.setState((s) => ({ ed: { ...((s && s.ed) || {}), [key]: Math.max(0, Math.round(v)) } }));
+let innSumV = 0, utSumV = 0;
+const grupper = B.map((g) => {
+const items = g.items.map((it) => {
+const on = aktivI(it); const v = verdi(it); const eff = on ? v : 0; const edit = st.edit === it.key;
+if (g.inn) innSumV += eff; else utSumV += eff;
+return { n: it.n, k: on ? it.k : 'Ikke med denne måneden', v: String(v), vT: kr(eff), origT: kr(it.b), endret: ed[it.key] !== undefined && ed[it.key] !== it.b, edit, editA: edit ? 'true' : 'false',
+navnStil: 'font-size:14px;' + (on ? '' : 'opacity:.45'), belStil: 'font-size:14px;white-space:nowrap;' + (on ? '' : 'opacity:.45'),
+pick: () => this.setState((s) => ({ edit: (s && s.edit) === it.key ? null : it.key })),
+lukk: () => this.setState({ edit: null }),
+set: (e) => settV(it.key, Number(e.target.value || 0)),
+m1000: () => settV(it.key, v - 1000), m100: () => settV(it.key, v - 100), p100: () => settV(it.key, v + 100), p1000: () => settV(it.key, v + 1000),
+reset: () => this.setState((s) => { const c = { ...((s && s.ed) || {}) }; delete c[it.key]; return { ed: c }; }) };
+});
+const sum = g.items.reduce((a, it) => a + (aktivI(it) ? verdi(it) : 0), 0);
+const on = !!apen[g.g];
+return { g: g.g, inn: g.inn, c: g.c, sum, sumT: (g.inn ? '+' : '') + kr(sum), on, items, dot: 'width:12px;height:12px;border-radius:3px;flex:none;background:' + g.c, pil: 'transition:transform .2s ease;transform:rotate(' + (on ? 180 : 0) + 'deg)', toggle: () => this.setState((s) => { const c = (s && s.g) || {}; return { g: { ...c, [g.g]: !c[g.g] } }; }) };
+});
+const stolpe = grupper.filter((g) => !g.inn).map((g) => ({ bar: 'flex:' + Math.max(g.sum, 1) + ';background:' + g.c + ';border-radius:4px;transition:flex .4s ease' }));
+const diff = innSumV - utSumV;
+const igjenStil = 'border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px;' + (diff >= 0 ? 'background:#3B2F27;color:#F7F3EC' : 'background:#F2DFD3;color:#6E3A22');
+const mndTekst = diff >= 1000 ? 'Det er penger til overs denne måneden.' : diff >= 0 ? 'Budsjettet går så vidt opp. Det er ingen buffer.' : diff > -1000 ? 'Budsjettet går nesten opp. Det er ingen buffer, så uforutsette utgifter må tas fra sparingen.' : 'Denne måneden mangler det penger. Se Veien videre for hva som kan lukke gapet.';
+const bet = st.bet || {};
+const erBetalt = (g) => g.ferdig || !!bet[g.id];
+const total = D.gj.reduce((a, g) => a + g.b, 0);
+const betaltV = D.gj.filter(erBetalt).reduce((a, g) => a + g.b, 0);
+const rest = total - betaltV;
+const antall = D.gj.filter((g) => g.b > 0).length;
+const ferdige = D.gj.filter((g) => g.b > 0 && erBetalt(g)).length;
+const idag = new Date(); idag.setHours(0, 0, 0, 0);
+const MND = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
+const dt = (f) => { const p = f.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+const naar = (f) => { if (!f) return 'Ingen frist oppgitt'; const d = Math.round((dt(f) - idag) / 86400000); if (d < 0) return 'Forfalt for ' + (-d) + ' dager siden'; if (d === 0) return 'I dag'; if (d === 1) return 'I morgen'; return 'Om ' + d + ' dager'; };
+const snart = D.gj.filter((g) => !erBetalt(g) && g.f && (dt(g.f) - idag) / 86400000 <= 21).sort((a, b) => dt(a.f) - dt(b.f)).map((g) => { const d = dt(g.f); const forfalt = d < idag; return { n: g.n, bT: kr(g.b), naar: naar(g.f), dag: String(d.getDate()), mnd: MND[d.getMonth()], datoStil: 'width:44px;height:44px;border-radius:12px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;' + (forfalt ? 'background:#F2DFD3;color:#8E4A2C' : 'background:#EFE8DD;color:#3B2F27') }; });
+const PRI = [[1, 'Først', '#B5643F'], [2, 'Deretter', '#C29A5B'], [3, 'Senere', '#7E8C6A'], [0, 'Ferdig', '#7E8C6A']];
+const gruppe = PRI.map(([p, t, c]) => ({ t, dot: 'width:10px;height:10px;border-radius:50%;background:' + c, saker: D.gj.filter((g) => p === 0 ? g.ferdig : (!g.ferdig && g.pri === p)).map((g) => { const b = erBetalt(g); return { n: g.n, betalt: b, open: !b, betaltA: b ? 'true' : 'false', bT: g.b ? kr(g.b) : '0 kr', linje: g.steg + ' · ' + naar(g.f).toLowerCase() + ' · ' + g.k, navnStil: 'font-size:15px;' + (b ? 'text-decoration:line-through;opacity:.5' : ''), belStil: 'font-size:14px;white-space:nowrap;' + (b ? 'opacity:.45' : ''), toggle: () => { if (g.ferdig) return; this.setState((s) => { const c = (s && s.bet) || {}; return { bet: { ...c, [g.id]: !c[g.id] } }; }); } }; }) })).filter((x) => x.saker.length);
+const tiltak = [{ n: 'Mobil over til Eventum', k: 'Avtalt fra desember', b: 700 }, { n: 'Selge bilen', k: 'Billån, forsikring, drivstoff, bom og parkering', b: 9561 }, { n: 'Studielån utsatt', k: 'Frem til mai 2027, hvis innvilget', b: 6500 }, { n: 'Færre abonnementer', k: 'Forslag, halvparten', b: 675 }, { n: 'Strammere matbudsjett', k: 'Forslag, 1 500 kr mindre', b: 1500 }].map((t) => ({ ...t, bT: '+' + kr(t.b) }));
+const STEG = [0.5, 1, 1.6, 2, 3, 5, 7.5, 10, 15, 20, 30, 50, 75, 100];
+const trinn = st.trinn === undefined ? 2 : st.trinn;
+const selskap = STEG[trinn] * 1e6;
+const andel = selskap * 0.10;
+const mill = (v) => (v / 1e6).toLocaleString('nb-NO', { maximumFractionDigits: 2 }) + ' mill.';
+const bv = st.bv || 'hjemla';
+const BV = { hjemla: 16.94e6, ambisjon: 15e6 };
+const boligV = BV[bv];
+const ek = boligV - 11e6;
+const boligValg = [['hjemla', 'Hjemla', 'november 2026'], ['ambisjon', 'Ambisjon', 'ved salg']].map(([k, t, u]) => { const on = bv === k; return { t, u, vT: mill(BV[k]), on: on ? 'true' : 'false', pick: () => this.setState({ bv: k }), stil: 'border-radius:14px;padding:10px;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;cursor:pointer;font:inherit;text-align:left;' + (on ? 'background:#3B2F27;color:#F7F3EC' : 'background:#F7F3EC;color:#3B2F27') }; });
+const familielan = 168000;
+const eventumTekst = trinn <= 2 ? 'Rundt dagens beregnede verdi. Dra for å se hva andelen blir verdt hvis selskapet vokser.' : trinn <= 7 ? 'Et vekstmål de neste årene.' : trinn <= 10 ? 'På vei tilbake mot nivået selskapet hadde i 2016.' : 'Samme nivå som i 2016. Andelen alene kunne betalt ned en stor del av boliglånet.';
+const investert = 100005;
+const avk = andel - investert;
+return {
+deler, d1: aktiv === 1, d2: aktiv === 2, d3: aktiv === 3, d4: aktiv === 4,
+boligValg, boligValgT: bv === 'hjemla' ? 'dagens estimat' : 'ambisjonen ved salg', ekT: kr(ek), ekKortT: 'Deres ' + mill(ek), ekBar: 'flex:' + (ek / 1e6) + ';background:#9BAA80;border-radius:3px 8px 8px 3px;display:flex;align-items:center;padding-left:8px;color:#FFFFFF;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;transition:flex .4s ease',
+selskapT: mill(selskap), andelT: mill(andel), avkT: (avk >= 0 ? '+' : '−') + kr(Math.abs(avk)), avkX: (andel / investert).toLocaleString('nb-NO', { maximumFractionDigits: 1 }) + ' ganger pengene', trinn, trinnMax: STEG.length - 1, setTrinn: (e) => this.setState({ trinn: Number(e.target.value) }), eventumTekst, gjeldT: kr(rest),
+formueT: kr(ek + andel - rest - familielan).replace('-', '−'),
+innSum: kr(innSumV), utSum: kr(utSumV), igjen: kr(diff).replace('-', '−'), igjenStil, mndTekst, mndNavn, grupper, stolpe,
+forrige: () => this.setState((s) => ({ m: Math.max(0, ((s && s.m) || 0) - 1), edit: null })), neste: () => this.setState((s) => ({ m: Math.min(13, ((s && s.m) || 0) + 1), edit: null })),
+restT: kr(rest), betaltT: kr(betaltV), ferdigTekst: ferdige + ' av ' + antall + ' saker ferdig',
+fremdrift: 'height:10px;border-radius:10px;background:#9BAA80;transition:width .6s cubic-bezier(.2,.7,.2,1);width:' + (betaltV / total * 100).toFixed(1) + '%',
+snart, gruppe, vei: D.vei, tiltak
+};
+}
+}
+
+startSide(Component);
 </script>
 </body>
 </html>
