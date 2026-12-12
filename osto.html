@@ -162,6 +162,8 @@ const anlDato = (r, y) => {
 const anlLes = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const anlSkriv = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 // Alle kommende anledninger fra og med i dag, ett år frem.
+// Merkedager familien har valgt bort, med år.
+const ANL_DROPP = ['lucia-2026'];
 const anlKommende = (idag) => {
   const ut = [];
   for (const a of ANL_DATA) {
@@ -170,7 +172,7 @@ const anlKommende = (idag) => {
       const n = Math.round((d - idag) / 86400000);
       if (n < 0 || n > 366) continue;
       const ord = a.r.ord && a.r.fra ? a.r.ord.replace('{n}', String(d.getFullYear() - a.r.fra)) : '';
-      ut.push(Object.assign({}, a, { dato: d, n, nokkel: a.id + '-' + d.getFullYear(), ord, vindu: a.vis || ANL_VIS[a.p] }));
+      if (ANL_DROPP.indexOf(a.id + '-' + d.getFullYear()) < 0) ut.push(Object.assign({}, a, { dato: d, n, nokkel: a.id + '-' + d.getFullYear(), ord, vindu: a.vis || ANL_VIS[a.p] }));
       break;
     }
   }
