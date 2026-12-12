@@ -75,7 +75,7 @@ renderVals() {
 const st = this.state || {};
 const les = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } };
 const lagre = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
-const PRI = [{"t": "Planlegge uka sammen", "steg": "Jobb, barna og plan B. Hver for oss, så sammen.", "hvem": "Håkon og Sunena", "nar": "Søndag 13.", "frist": "2026-12-13", "href": "fokus.html"}, {"t": "Håkons avgjørende jobbuke", "steg": "Full jobb hele uka. Håkon er ikke reserve for barna.", "hvem": "Håkon", "nar": "Mandag til fredag", "href": "hakon.html"}, {"t": "Barna, med plan B", "steg": "Sunena avtaler reserve hvis Fabian blir syk: selv, venninner eller familie.", "hvem": "Sunena", "nar": "Klar søndag kveld", "href": "fabian.html"}];
+const PRI = [{"t": "Planlegge uka sammen", "steg": "Hver for oss først, så sammen. Svar i Uka vår.", "hvem": "Håkon og Sunena", "nar": "Søndag 13.", "frist": "2026-12-13", "href": "ukeplan.html"}, {"t": "Håkons jobbuke", "steg": "Hva trenger jobben fra uka? Svar i Uka vår.", "hvem": "Håkon", "nar": "Mandag til fredag", "href": "ukeplan.html"}, {"t": "Barna denne uka", "steg": "Hva trenger barna, og hva gjør vi hvis Fabian blir syk?", "hvem": "Begge", "nar": "Avtales søndag", "href": "ukeplan.html"}];
 const SMA = [{"id": "julegaver", "t": "Julegaver til oss fire", "u": "Ski Storsenter før lunsj", "b": ""}, {"id": "pakke", "t": "Hent pakke på Joker Holtet", "u": "Hentekode 273", "b": "hentelapp.jpg"}, {"id": "ullue", "t": "Ullue til Ellie", "u": "", "b": ""}, {"id": "pass", "t": "Forny Håkons pass", "u": "Går ut juni 2027", "b": ""}];
 const gjort = st.gjort || les('fokusGjort', []);
 const egne = st.egne || les('fokusEgne', []);
