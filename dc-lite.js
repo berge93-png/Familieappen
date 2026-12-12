@@ -1,3 +1,16 @@
+/* Forhåndsvisning: legg ?dato=2026-12-24 eller ?dato=2026-12-24T18:00 bak adressen for å se appen den dagen. */
+(function () {
+  try {
+    const q = new URLSearchParams(location.search).get('dato');
+    if (!q || !/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2})?$/.test(q)) return;
+    const [d, t] = q.split('T'); const [y, m, dd] = d.split('-').map(Number); const [hh, mm] = (t || '09:00').split(':').map(Number);
+    const Ekte = Date; const start = new Ekte(y, m - 1, dd, hh, mm).getTime(); const t0 = Ekte.now();
+    const Falsk = function (...a) { if (!(this instanceof Falsk)) return new Ekte(start + Ekte.now() - t0).toString(); return a.length ? new Ekte(...a) : new Ekte(start + Ekte.now() - t0); };
+    Falsk.prototype = Ekte.prototype; Falsk.now = () => start + Ekte.now() - t0; Falsk.UTC = Ekte.UTC; Falsk.parse = Ekte.parse;
+    window.Date = Falsk;
+    document.addEventListener('DOMContentLoaded', () => { const b = document.createElement('div'); b.textContent = 'Forhåndsvisning: ' + dd + '.' + m + '.' + y + ' kl. ' + (t || '09:00'); b.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99;background:#3B2F27;color:#F7F3EC;font:12px Inter,system-ui,sans-serif;padding:6px 12px;border-radius:999px'; document.body.appendChild(b); });
+  } catch (e) {}
+})();
 /* Liten motor som tegner sidene i familieappen uten Claude. */
 (function () {
   const SVGNS = 'http://www.w3.org/2000/svg';
