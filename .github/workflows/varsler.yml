@@ -1,0 +1,29 @@
+name: Varsler
+on:
+  schedule:
+    - cron: '15 6 * * 1-5'
+    - cron: '15 5 * * 1-5'
+    - cron: '30 7 * * 0,6'
+    - cron: '30 6 * * 0,6'
+    - cron: '0 19 * * *'
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/varsler.yml'
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/lag_varsler.js varsler.json index.html
+        env:
+          TZ: Europe/Oslo
+      - run: node scripts/send_varsel.js
+        env:
+          HENDELSE: ${{ github.event_name }}
+          TIDSPLAN: ${{ github.event.schedule }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
