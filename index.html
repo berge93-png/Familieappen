@@ -394,8 +394,8 @@ const bhgNeste = E.filter((e) => e.k === 'bhg' && dg(e.d) >= 0).sort((x, y) => d
 const subFabian = bhgNeste ? bhgNeste.n.replace(' i barnehagen', '') + ' ' + (dg(bhgNeste.d) === 0 ? 'i dag' : dg(bhgNeste.d) === 1 ? 'i morgen' : (dg(bhgNeste.d) <= 3 ? 'på ' + UKL[dt(bhgNeste.d).getDay()] : UKL[dt(bhgNeste.d).getDay()] + ' ' + dt(bhgNeste.d).getDate() + '.')) : 'Dagsrytme og barnehage';
 const temp = '8°';
 const vaer = 'Regn i kveld, opphold i morgen ettermiddag';
-const FOKUS_PRI = [{"t": "Julegaver til oss fire", "steg": "Handle på Ski Storsenter før lunsj", "hvem": "Håkon og Sunena", "nar": "Søndag 13.", "frist": "2026-12-13", "href": "fokus.html"}, {"t": "Siste jobbuke før juleferien", "steg": "Velg det som må lukkes før ferien, og gjør det først", "hvem": "Håkon", "nar": "Søndag 13.", "href": "hakon.html"}, {"t": "Ukeplan for Fabian og Ellie", "steg": "Levering og henting hver dag, og plan B hvis Fabian blir syk", "hvem": "Sunena", "nar": "Søndag 13.", "href": "fabian.html"}]; // samme rekkefølge som på Fokus-siden
-const FOKUS_SMA = ['pakke', 'ullue', 'pass'];
+const FOKUS_PRI = [{"t": "Planlegge uka sammen", "steg": "Jobb, barna og plan B. Hver for oss, så sammen.", "hvem": "Håkon og Sunena", "nar": "Søndag 13.", "frist": "2026-12-13", "href": "fokus.html"}, {"t": "Håkons avgjørende jobbuke", "steg": "Full jobb hele uka. Håkon er ikke reserve for barna.", "hvem": "Håkon", "nar": "Mandag til fredag", "href": "hakon.html"}, {"t": "Barna, med plan B", "steg": "Sunena avtaler reserve hvis Fabian blir syk: selv, venninner eller familie.", "hvem": "Sunena", "nar": "Klar søndag kveld", "href": "fabian.html"}]; // samme rekkefølge som på Fokus-siden
+const FOKUS_SMA = ['julegaver', 'pakke', 'ullue', 'pass'];
 const fLes = (k) => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
 const fGjort = fLes('fokusGjort');
 const fAnt = FOKUS_SMA.concat(fLes('fokusEgne').map((x) => x.id)).filter((i) => fGjort.indexOf(i) < 0).length;
@@ -412,7 +412,7 @@ const ellieHelt = ellieScore > 0 && ellieScore >= anlScore;
 const fokusSma = fAnt === 0 ? 'Ingenting å huske nå' : fAnt === 1 ? '1 ting å ikke glemme' : fAnt + ' ting å ikke glemme';
 // ---------- Forside v2: regler for hovedoppslaget (konfigurasjon) ----------
 const HJEM_REGLER = { tidskritisk: 100, frist: 90, familieperiode: 80, prioritering: 70, merkedag: 60, sesong: 45, rytme: 40, inspirasjon: 20 };
-const FOKUS_SMA_DATA = [{ id: 'pakke', t: 'Hent pakke, Joker Holtet', ik: 'pakke' }, { id: 'ullue', t: 'Ullue til Ellie', ik: 'kjop' }, { id: 'pass', t: 'Forny Håkons pass', ik: 'dok' }];
+const FOKUS_SMA_DATA = [{ id: 'julegaver', t: 'Julegaver, Ski Storsenter', ik: 'kjop' }, { id: 'pakke', t: 'Hent pakke, Joker Holtet', ik: 'pakke' }, { id: 'ullue', t: 'Ullue til Ellie', ik: 'kjop' }, { id: 'pass', t: 'Forny Håkons pass', ik: 'dok' }];
 const fLes2 = (k, f) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } };
 const fLagre2 = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const urlQ = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(''); } })();
