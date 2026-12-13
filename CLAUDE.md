@@ -31,6 +31,8 @@ Family OS skal oppleves som familiens egen illustrerte historiebok. Alle bilder 
 
 ## Forsiden
 
+- Forsiden starter med en hilsen (eller dagens tema), dato og vær, uten dekor. Deretter kommer ett hovedkort der illustrasjonen, en revet papirkant, teksten og én tydelig knapp hører sammen. Personillustrasjonene er klippet fri (`gen/frilegg.py`, WebP med gjennomsiktighet), så de kan ligge på alle flater.
+
 Tre faste områder som alltid finnes. Rekkefølgen skifter etter modus (morgen, tema, søndag, kveld), se `docs/FORSIDE.md`:
 
 1. Her og nå: hilsen, dato, vær og ett hovedoppslag.
