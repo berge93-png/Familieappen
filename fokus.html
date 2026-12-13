@@ -37,7 +37,10 @@ a,button,label{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18
 a:active,button:active,label:active{transform:scale(.975)}
 nav[aria-label="Hovedmeny"]{position:fixed!important;left:50%!important;right:auto!important;transform:translateX(-50%);width:calc(min(440px,100vw) - 24px);box-sizing:border-box;bottom:calc(12px + env(safe-area-inset-bottom))!important;background:rgba(239,232,221,.78)!important;-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);border:1px solid rgba(255,255,255,.55);z-index:50}
 nav[aria-label="Hovedmeny"] a:active,nav[aria-label="Hovedmeny"] button:active{transform:scale(.92)}
-@keyframes kbg{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1%)}}
+@keyframes kbg{from{transform:scale(1)}to{transform:scale(1.035)}}
+.fade{-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%)}
+.fade-b{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
+.myk{filter:saturate(.9) contrast(.95)}
 .kbg{animation:kbg 24s ease-in-out infinite alternate;transform-origin:55% 40%}
 .galleri{scrollbar-width:none}.galleri::-webkit-scrollbar{display:none}
 textarea,input{transition:border-color .18s ease,box-shadow .18s ease}

@@ -22,6 +22,7 @@ Family OS skal oppleves som familiens egen illustrerte historiebok. Alle bilder 
 - Bildebanken ligger i `bildebank.json`. Hver illustrasjon har tagger for personer, aktiviteter, årstid, merkedager, stemning, bruk (helt, kort, side, avatar) og format. Symboler (hus, gran, kalender og så videre) har tema.
 - Komponenter og sider velger aldri bilder med fast filnavn når et valg kan gjøres ut fra innhold. Forsiden bruker `illVelg({ personer, tags, bruk, stor })`, som gir poeng for personer, tagger og årstid, straffer motiver som allerede er brukt, og roterer mellom likeverdige motiver per dag.
 - Størrelse følger betydning: stor illustrasjon når noe haster, middels for merkedager, liten sidestilt når det er rolig. Symboler brukes som små visuelle ankere i kort og grupper.
+- Bildene skal være duse: lav kontrast, dempede farger, enkle flater. Alle illustrasjoner kjøres gjennom samme mykgjøring før de legges i banken, og papirbakgrunnen i bildet får appens bakgrunnsfarge. Bildene vises uten kort, ramme eller skygge, og kantene glir over i siden.
 - Bildene skal støtte innholdet, ikke konkurrere med det. Tekst står ved siden av eller under illustrasjonen, ikke oppå ansikter.
 - Nye bilder: lag illustrasjonen i samme stil, legg den i bildebanken med tagger, og den tas i bruk automatisk der taggene passer. Store motiver (kvalitet hoy) må være minst 900 piksler.
 - Bildene mellomlagres på telefonen (`sw.js`) og lastes med `loading="lazy"` utenfor første skjerm.
