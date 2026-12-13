@@ -39,6 +39,7 @@ nav[aria-label="Hovedmeny"]{position:fixed!important;left:50%!important;right:au
 nav[aria-label="Hovedmeny"] a:active,nav[aria-label="Hovedmeny"] button:active{transform:scale(.92)}
 @keyframes kbg{from{transform:scale(1)}to{transform:scale(1.035)}}
 .fade{-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%)}
+.fade-full{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 .fade-b{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
 .myk{filter:saturate(.9) contrast(.95)}
 .kbg{animation:kbg 24s ease-in-out infinite alternate;transform-origin:55% 40%}
@@ -63,7 +64,7 @@ textarea:focus,input:focus{border-color:#B9A58D!important;box-shadow:0 0 0 4px r
 </header>
 <sc-if value="{{harFrist}}" hint-placeholder-val="{{false}}"><a href="fokus.html" class="r" style="animation-delay:.03s;text-decoration:none;background:#F4E2DA;border:1px solid #E5C3B5;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:12px;color:#7A3A26"><span style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;flex:none">{{fristNar}}</span><span style="flex:1;font-size:15px;line-height:1.3">{{fristTekst}}</span><svg aria-hidden="true" width="16" height="16" style="flex:none" viewBox="0 0 24 24" fill="none" stroke="#8A6A4E" stroke-width="1.8" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></a></sc-if>
 <div style="order:{{oHelt}};display:flex;flex-direction:column;gap:20px"><a href="{{heltHref}}" onClick="{{heltKlikk}}" class="r" style="animation-delay:.05s;display:flex;flex-direction:{{hRetning}};align-items:center;text-decoration:none;color:#3B2F27">
-<span class="fade" style="position:relative;flex:none;overflow:hidden;{{hBildeBoks}}"><img class="kb" src="{{heltBilde}}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{hFit}};object-position:{{heltPos}}"></span>
+<span class="{{hFade}}" style="position:relative;flex:none;overflow:hidden;{{hBildeBoks}}"><img class="kb" src="{{heltBilde}}" alt="" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:{{hFit}};object-position:{{heltPos}}"></span>
 <span style="flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:{{hPad}}"><span style="font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8A6A4E">{{heltEtikett}}</span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:{{hTittelStr}}px;line-height:1.02">{{heltTittel}}</span><span style="font-size:13.5px;line-height:1.45;color:#54473C">{{heltLinje}}</span></span>
 </a>
 <sc-if value="{{visHvorfor}}" hint-placeholder-val="{{false}}"><div style="background:#FFFDF9;border:1px dashed #C9B9A3;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#54473C"><span style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase">Hvorfor forsiden ser slik ut</span><sc-for list="{{hvorfor}}" as="h" hint-placeholder-count="4"><span>{{h.t}}</span></sc-for></div></sc-if></div>
@@ -559,8 +560,8 @@ const hIll = illVelg(Object.assign({ bruk: hStr === 'liten' ? 'kort' : 'helt', s
 const vIll = {
   heltBilde: hIll ? hIll.src : illSrc('familie-samlet'), heltPos: hIll ? hIll.fokus || '50% 40%' : '50% 40%',
   hRetning: hStr === 'liten' ? 'row' : 'column',
-  hBildeBoks: hStr === 'stor' ? 'width:100%;height:250px' : hStr === 'middels' ? 'width:100%;height:200px' : 'width:118px;min-height:132px;align-self:stretch',
-  hPad: hStr === 'liten' ? '4px 4px 4px 12px' : '0 6px 4px', hFit: hStr === 'liten' ? 'cover' : 'contain', hTittelStr: hStr === 'stor' ? 34 : hStr === 'middels' ? 30 : 24
+  hBildeBoks: hStr === 'stor' ? 'width:calc(100% + 44px);margin:0 -22px -14px;height:340px' : hStr === 'middels' ? 'width:calc(100% + 44px);margin:0 -22px -10px;height:290px' : 'width:118px;min-height:132px;align-self:stretch',
+  hPad: hStr === 'liten' ? '4px 4px 4px 12px' : '0 6px 4px', hFit: 'cover', hFade: hStr === 'liten' ? 'fade' : 'fade-full', hTittelStr: hStr === 'stor' ? 34 : hStr === 'middels' ? 30 : 24
 };
 
 return { ...v2, ...v3, ...v5, ...vIll, ellieHelt, ellieAlder: eDag === 0 ? 'født i dag' : eDag === 1 ? '1 dag' : eDag + ' dager', ellieLinje, visAnlKort: anlVals.harAnl && !ellieHelt, fokusEtikett, fokusEn, fokusSteg, harFokusSteg: !!fokusSteg, fokusSma, ...kortVals, ...legg, ...anlVals, harNa: pa.length > 0 || rytmeNa, fNa: pa.length ? fNa : (frNa ? 'Fabian: ' + frNa.a.toLowerCase() : ''), husk, harHusk: husk.length > 0, huskApen, huskApenA: huskApen ? 'true' : 'false', huskOppsum, huskPil: 'transition:transform .2s ease;transform:rotate(' + (huskApen ? 180 : 0) + 'deg)', huskBryt: () => this.setState((s) => ({ hApen: !(s && s.hApen) })), temp, vaer, imKveld: false, imDag: true, imKlaer, imOrd, harImOrd: imOrd.length > 0, imLev, harLev: !!imLev, pakk, subSunena, subOss, subLeie, subFabian, hilsen, dato, nesteStil, fNeste, fEllie, harHoy: !!hoy, fHoy };

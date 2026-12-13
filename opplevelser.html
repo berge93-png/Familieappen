@@ -36,6 +36,7 @@ nav[aria-label="Hovedmeny"]{position:fixed!important;left:50%!important;right:au
 nav[aria-label="Hovedmeny"] a:active,nav[aria-label="Hovedmeny"] button:active{transform:scale(.92)}
 @keyframes kbg{from{transform:scale(1)}to{transform:scale(1.035)}}
 .fade{-webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%);mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000 60%,rgba(0,0,0,.55) 80%,transparent 100%)}
+.fade-full{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-composite:intersect}
 .fade-b{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,#000 62%,transparent 100%)}
 .myk{filter:saturate(.9) contrast(.95)}
 .kbg{animation:kbg 24s ease-in-out infinite alternate;transform-origin:55% 40%}
