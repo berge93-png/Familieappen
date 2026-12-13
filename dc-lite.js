@@ -114,3 +114,6 @@
     k.__tegn();
   };
 })();
+
+/* Mellomlager for bilder */
+try { if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js'); } catch (e) {}

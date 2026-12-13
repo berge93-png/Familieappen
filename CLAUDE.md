@@ -15,6 +15,17 @@ Familieappen er familien Johnsen Berges eget system for hverdagen. Den er ikke e
 9. Ikke legg til kompleksitet som ikke trengs nå.
 10. Respekter personvernet mellom familiemedlemmene.
 
+## Visuell identitet og bildebank
+
+Family OS skal oppleves som familiens egen illustrerte historiebok. Alle bilder er illustrasjoner i ett uttrykk: revet papir, synlig fiberstruktur, dempede naturfarger og varme kremtoner. Luna-illustrasjonen (`ill-luna.jpg`) er stilreferansen. Ingen fotografier eller generiske stockbilder.
+
+- Bildebanken ligger i `bildebank.json`. Hver illustrasjon har tagger for personer, aktiviteter, årstid, merkedager, stemning, bruk (helt, kort, side, avatar) og format. Symboler (hus, gran, kalender og så videre) har tema.
+- Komponenter og sider velger aldri bilder med fast filnavn når et valg kan gjøres ut fra innhold. Forsiden bruker `illVelg({ personer, tags, bruk, stor })`, som gir poeng for personer, tagger og årstid, straffer motiver som allerede er brukt, og roterer mellom likeverdige motiver per dag.
+- Størrelse følger betydning: stor illustrasjon når noe haster, middels for merkedager, liten sidestilt når det er rolig. Symboler brukes som små visuelle ankere i kort og grupper.
+- Bildene skal støtte innholdet, ikke konkurrere med det. Tekst står ved siden av eller under illustrasjonen, ikke oppå ansikter.
+- Nye bilder: lag illustrasjonen i samme stil, legg den i bildebanken med tagger, og den tas i bruk automatisk der taggene passer. Store motiver (kvalitet hoy) må være minst 900 piksler.
+- Bildene mellomlagres på telefonen (`sw.js`) og lastes med `loading="lazy"` utenfor første skjerm.
+
 ## Forsiden
 
 Tre faste områder som alltid finnes. Rekkefølgen skifter etter modus (morgen, tema, søndag, kveld), se `docs/FORSIDE.md`:
