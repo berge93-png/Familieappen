@@ -137,7 +137,7 @@ const UKL = ['søndag', 'mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lø
 const MN = ['jan', 'feb', 'mar', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'des'];
 const MNL = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 const iDag = E.filter((e) => dg(e.d) === 0).sort((a, b) => (mm(a.t) || 0) - (mm(b.t) || 0));
-const status = (e) => { const s = mm(e.t), sl = e.e ? mm(e.e) : (s === null ? null : s + 180); if (s === null) return 'pågår'; if (minNa < s) return 'kommer'; if (minNa < sl) return 'pågår'; return 'ferdig'; };
+const status = (e) => { const s = mm(e.t), sl = e.e ? mm(e.e) : (s === null ? null : s + 180); if (s === null) return 'hele'; if (minNa < s) return 'kommer'; if (minNa < sl) return 'pågår'; return 'ferdig'; };
 const idag = iDag.map((e) => { const s = status(e); return { t: e.n, s: e.s, tid: e.t ? e.t.replace(':', '.') : 'Dagen', status: s === 'pågår' ? 'Nå' : s === 'ferdig' ? 'Ferdig' : '', dot: dot(e.k), rad: 'display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid #E4DACC;' + (s === 'ferdig' ? 'opacity:.45' : '') }; });
 const pa = iDag.filter((e) => status(e) === 'pågår');
 const kom = iDag.filter((e) => status(e) === 'kommer');
