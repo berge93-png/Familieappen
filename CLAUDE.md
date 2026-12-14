@@ -43,6 +43,8 @@ Reglene for hovedoppslaget står i `docs/FORSIDE.md` og i `HJEM_REGLER` i koden.
 
 ## Arbeidsmåte
 
+- Hendelser til forsiden og kalenderen ligger i én kilde, `gen/hendelser.json`. Det som legges til i appen, lagres på telefonen (`famLagtTil`) og kan sendes til den andre som en lenke til det er felles database.
+
 - Se på det som finnes før du bygger nytt.
 - Små endringer som kan rulles tilbake.
 - Test med representative datoer: `?dato=2026-12-24T18:00` og `?hvorfor=1`.
