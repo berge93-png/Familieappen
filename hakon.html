@@ -54,11 +54,15 @@ textarea:focus,input:focus{border-color:#B9A58D!important;box-shadow:0 0 0 4px r
 <header class="r" style="display:flex;flex-direction:column;gap:14px">
 <a href="index.html" style="display:flex;align-items:center;gap:6px;font-size:14px;color:#6E5F52;text-decoration:none;min-height:44px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>Hjem</a>
 <div style="display:flex;align-items:center;gap:14px">
-<img src="sym-kopp.png?v=1797613756" alt="" decoding="async" style="width:56px;height:56px;object-fit:contain;flex:none">
+<img src="sym-kopp.png?v=1797715211" alt="" decoding="async" style="width:56px;height:56px;object-fit:contain;flex:none">
 <div><h1 style="margin:0;font-family:'Instrument Serif', Georgia, serif;font-weight:400;font-size:48px;line-height:1">Håkon</h1><span style="font-size:13px;color:#6E5F52">Egne mål, trening og planer</span></div>
 </div>
 </header>
-<!--BILDE--><div class="r" style="animation-delay:.03s;display:flex;flex-direction:column;gap:8px"><div aria-hidden="true" style="position:relative;width:100%;aspect-ratio:5/4;background:radial-gradient(ellipse 46% 9% at 50% 96%,rgba(184,166,140,.28),rgba(184,166,140,0) 72%)"><img src="ill-hakon.webp?v=1797613756" alt="" decoding="async" style="position:absolute;inset:0 0 3% 0;width:100%;height:97%;object-fit:contain;object-position:50% 100%"></div><div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8A6A4E">Håkon</span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px;line-height:1.05;color:#3B2F27">Mitt eget rom</span></div></div><!--/BILDE-->
+<!--UKEKM--><section class="r" style="animation-delay:.02s;background:#3A3270;color:#FFFFFF;border-radius:24px;padding:16px 18px;display:flex;flex-direction:column;gap:10px"><div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#D9F08A">Løping · uke {{naa.u}}</span><span style="font-size:12px;opacity:.8">{{naa.dagerIgjen}}</span></div><div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px"><span style="display:flex;flex-direction:column"><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:40px;line-height:1;color:#D9F08A">{{naa.gjort}}</span><span style="font-size:12px;opacity:.85">km løpt</span></span><span style="display:flex;flex-direction:column"><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:40px;line-height:1">{{naa.igjen}}</span><span style="font-size:12px;opacity:.85">km igjen</span></span><span style="display:flex;flex-direction:column"><span class="tall" style="font-family:'Instrument Serif', Georgia, serif;font-size:40px;line-height:1;opacity:.85">{{naa.mal}}</span><span style="font-size:12px;opacity:.85">km mål</span></span></div><div style="height:10px;border-radius:10px;background:rgba(255,255,255,.16);overflow:hidden"><div style="{{naa.bar}}"></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span style="font-size:12.5px;opacity:.85">{{naa.fokus}} · {{naa.periode}}</span><button onClick="{{naa.settKm}}" style="min-height:36px;padding:0 14px;border-radius:999px;border:0;background:#D9F08A;color:#3A3270;font:inherit;font-size:13px;font-weight:600;cursor:pointer">Oppdater km</button></div></section><!--/UKEKM-->
+<!--BILDE--><div class="r" style="animation-delay:.03s;display:flex;flex-direction:column;gap:8px"><div aria-hidden="true" style="position:relative;width:100%;aspect-ratio:5/4;background:radial-gradient(ellipse 46% 9% at 50% 96%,rgba(184,166,140,.28),rgba(184,166,140,0) 72%)"><img src="ill-hakon.webp?v=1797715211" alt="" decoding="async" style="position:absolute;inset:0 0 3% 0;width:100%;height:97%;object-fit:contain;object-position:50% 100%"></div><div style="padding:0 6px;display:flex;flex-direction:column;gap:2px"><span style="font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8A6A4E">Håkon</span><span style="font-family:'Instrument Serif', Georgia, serif;font-size:26px;line-height:1.05;color:#3B2F27">Mitt eget rom</span></div></div><!--/BILDE-->
+
+
+
 
 
 
@@ -175,6 +179,8 @@ const start = new Date(2027, 6, 1);
 const dagerTil = Math.max(0, Math.round((start - now) / 86400000));
 const dt = (s) => { const p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
 const per = (s) => { const a = dt(s); const b = new Date(a.getTime() + 6 * 86400000); const f = (x) => x.getDate() + '.' + (x.getMonth() + 1); return f(a) + ' til ' + f(b); };
+const lopKm = (() => { try { return JSON.parse(localStorage.getItem('lopKm') || '{}'); } catch (e) { return {}; } })();
+W.forEach((w) => { if (lopKm[w.d] !== undefined) w.g = lopKm[w.d]; });
 let ci = W.findIndex((w) => { const a = dt(w.d); return now >= a && now < new Date(a.getTime() + 7 * 86400000); });
 if (ci < 0) ci = now < dt(W[0].d) ? 0 : W.length - 1;
 const vi = st.vi === undefined ? ci : st.vi;
@@ -194,7 +200,13 @@ const tre = W.slice(ci, ci + 3).map((w, k) => { const g = w.g || 0; const naa = 
     under: naa ? kmT(g) + ' km løpt, ' + kmT(Math.max(0, w.km - g)) + ' igjen' : (w.f === 'Restitusjon' ? 'Rolige kilometer' : w.f === 'Tilbake i rytme' ? 'Gradvis oppbygging' : '') }; });
 const tidligere = W.filter((w) => w.g !== undefined && W.indexOf(w) < ci).map((w) => 'uke ' + w.u + ': ' + kmT(w.g) + ' km').join(' · ');
 const totalKm = W.filter((w) => W.indexOf(w) >= ci).reduce((a, w) => a + w.km, 0).toLocaleString('nb-NO');
-return { L, P, dagerTil, soyler, uke, valgt, faser, tre, tidligere, totalKm };
+const nu = W[ci]; const nuG = nu.g || 0; const nuIgjen = Math.max(0, nu.km - nuG);
+const settKm = () => { const v = window.prompt('Hvor mange kilometer har du løpt i uke ' + nu.u + '?', String(nuG).replace('.', ',')); if (v === null) return; const t = parseFloat(v.replace(',', '.').replace(/[^0-9.]/g, '')); if (isNaN(t)) return;
+  const o = Object.assign({}, lopKm, { [nu.d]: t }); try { localStorage.setItem('lopKm', JSON.stringify(o)); } catch (e) {} this.setState({ lopV: Date.now() }); };
+const naa = { u: nu.u, periode: per(nu.d), mal: nu.km, fokus: nu.f, gjort: kmT(nuG), igjen: kmT(nuIgjen), ferdig: nuIgjen === 0, ikkeFerdig: nuIgjen > 0,
+  bar: 'height:10px;border-radius:10px;background:#8FB06A;transition:width .5s ease;width:' + Math.min(100, nuG / nu.km * 100) + '%',
+  dagerIgjen: (() => { const slutt = new Date(dt(nu.d).getTime() + 7 * 86400000); const d = Math.round((slutt - now) / 86400000); return d <= 1 ? 'siste dag i uka' : d + ' dager igjen av uka'; })(), settKm };
+return { L, P, dagerTil, soyler, uke, valgt, faser, tre, tidligere, totalKm, naa };
 }
 }
 
