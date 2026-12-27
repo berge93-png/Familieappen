@@ -36,10 +36,5 @@ Hovedoppslaget regnes ut når appen åpnes og står fast så lenge den er åpen.
 
 ## Modus: overskrift og rekkefølge
 
-- Tema (hovedoppslaget har minst 85 poeng, eller minst 45 når ingen annen modus gjelder): overskriften følger temaet, for eksempel «Lucia i morgen», «Velkommen, Ellie», «Desember hjemme». Hovedoppslaget først.
-- Søndag fra klokka 10: «Livet vårt». Helhetsoversikten først, så Ukens gjennomgang.
-- Hverdagsmorgen før 10: «God morgen». Fokus først, så I dag.
-- Kveld fra 17: «God kveld». I morgen først.
-- Ellers: hilsen, hovedoppslaget først.
-
-Noe som haster (85 poeng eller mer) går alltid foran morgen og søndag.
+- Overskriften følger modus: dagens tema når hovedoppslaget har minst 85 poeng (eller 45 når ingen annen modus gjelder), ellers hilsenen («God morgen», «God dag», «God kveld»).
+- Rekkefølgen er alltid den samme: hovedoppslaget med illustrasjonen først, så kortet med Huskeliste, I dag og Fremover, og til slutt helhetsoversikten. Illustrasjonen skal alltid være synlig på første skjerm.

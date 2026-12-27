@@ -522,7 +522,7 @@ else if (ukedagNr === 0 && time >= 10) modus = 'sondag';
 else if (!fridag && time < 10) modus = 'morgen';
 else if (time >= 17) modus = 'kveld';
 else if (helt.p >= 45) modus = 'tema';
-const REKKE = { morgen: ['fokus', 'dag', 'helt', 'omr'], tema: ['helt', 'fokus', 'dag', 'omr'], sondag: ['omr', 'fokus', 'helt', 'dag'], kveld: ['dag', 'helt', 'fokus', 'omr'], standard: ['helt', 'fokus', 'dag', 'omr'] };
+const REKKE = { morgen: ['helt', 'fokus', 'dag', 'omr'], tema: ['helt', 'fokus', 'dag', 'omr'], sondag: ['helt', 'fokus', 'dag', 'omr'], kveld: ['helt', 'fokus', 'dag', 'omr'], standard: ['helt', 'fokus', 'dag', 'omr'] };
 const ordRekke = REKKE[modus];
 const temaTittel = helt.id === 'ellie' ? 'Velkommen, Ellie' : helt.id === 'merkedag' ? (anlV.n === 0 ? anlV.navn : anlV.n === 1 ? anlV.navn + ' i morgen' : MNDT[mnd] + ' hjemme') : helt.id === 'frist' ? 'Det viktigste nå' : MNDT[mnd] + ' hjemme';
 const tittelTopp = modus === 'tema' && temaTittel && temaTittel !== 'Det viktigste nå' ? temaTittel : hilsen;
